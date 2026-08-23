@@ -7,19 +7,81 @@
     "quantity": 1,
     "description": "See clearly in total darkness. No penalty for low-light or dark conditions."
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "nvg0goggle5act1v",
+      "name": "Night Vision Active",
+      "img": "icons/containers/boxes/crate-tech-silver.webp",
+      "disabled": true,
+      "transfer": true,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "tint": "#ffffff",
+      "flags": {},
+      "statuses": [],
+      "_stats": {
+        "coreVersion": "14.365",
+        "systemId": "xdz",
+        "systemVersion": "1.0.0",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "system": {
+        "changes": [
+          {
+            "key": "prototypeToken.sight.range",
+            "value": 60,
+            "priority": 20,
+            "type": "add"
+          },
+          {
+            "key": "prototypeToken.sight.visionMode",
+            "value": "darkvision",
+            "priority": 20,
+            "type": "override"
+          },
+          {
+            "key": "prototypeToken.sight.color",
+            "value": "#22ff22",
+            "priority": 20,
+            "type": "override"
+          }
+        ]
+      },
+      "type": "base",
+      "start": null,
+      "description": "",
+      "origin": null,
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "_key": "!items.effects!b1e6d0a247c9f358.nvg0goggle5act1v"
+    }
+  ],
   "folder": null,
   "sort": 5800000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "xdz": {
+      "isStarterGear": true
+    }
+  },
   "_stats": {
     "coreVersion": "14.365",
     "systemId": "xdz",
-    "systemVersion": "1.0.0",
+    "systemVersion": "2.3.1",
     "createdTime": 1786800000000,
-    "modifiedTime": 1786800000000,
+    "modifiedTime": 1787515232686,
     "lastModifiedBy": "P0vokdR1GDvHsok3",
     "compendiumSource": null,
     "duplicateSource": null,

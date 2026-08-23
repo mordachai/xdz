@@ -1,0 +1,141 @@
+// Item picker (Gear/Weapon add menu) — a plain utility window like
+// token-defaults, so it inherits Foundry's own light/dark app chrome instead
+// of the paper-dossier .xdz-sheet look; only accents borrow the xdz palette.
+.application.item-picker .window-content {
+  padding: 0;
+}
+
+.xdz-item-picker {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.xdz-item-picker-tabs {
+  display: flex;
+  flex: none;
+  border-bottom: 1px solid var(--color-border-light-tertiary, $xdz-steel);
+}
+
+.xdz-item-picker-tab {
+  flex: 1;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 0.5rem;
+  cursor: pointer;
+  @extend %xdz-display-text;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  opacity: 0.6;
+
+  &:hover { opacity: 0.85; }
+
+  &.active {
+    opacity: 1;
+    border-bottom-color: $xdz-green-color;
+    color: $xdz-green-color;
+  }
+}
+
+.xdz-item-picker-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex: none;
+  padding: 0.5rem 0.6rem;
+}
+
+.xdz-item-picker-search {
+  flex: 1;
+}
+
+.xdz-item-picker-starter-filter {
+  white-space: nowrap;
+  font-size: 0.8rem;
+  margin-bottom: 0;
+}
+
+.xdz-item-picker-list {
+  @extend %xdz-thin-scrollbar;
+  list-style: none;
+  margin: 0;
+  padding: 0 0.4rem 0.4rem;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.xdz-item-picker-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.4rem 0.2rem;
+  border-bottom: 1px solid rgba($xdz-steel, 0.35);
+  cursor: grab;
+
+  &:hover { background: rgba($xdz-green-color, 0.08); }
+  &:last-child { border-bottom: none; }
+  &.xdz-hidden { display: none; }
+}
+
+.xdz-item-picker-icon {
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  border: 1px solid $xdz-steel;
+  border-radius: 3px;
+  flex: none;
+  cursor: pointer;
+}
+
+.xdz-item-picker-starter-toggle {
+  flex: none;
+  display: flex;
+  align-items: center;
+  margin: 0;
+
+  input:disabled { cursor: not-allowed; opacity: 0.4; }
+}
+
+.xdz-item-picker-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.xdz-item-picker-name {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.xdz-item-picker-desc {
+  font-size: 0.75rem;
+  opacity: 0.7;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.xdz-item-picker-add {
+  flex: none;
+  background: transparent;
+  border: 1px dashed $xdz-steel;
+  border-radius: 3px;
+  color: $xdz-color-soft;
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+
+  &:hover { color: $xdz-green-color; border-color: $xdz-green-color; }
+}
+
+.xdz-item-picker-empty {
+  text-align: center;
+  opacity: 0.6;
+  padding: 1rem;
+  margin: 0;
+
+  &.xdz-hidden { display: none; }
+}

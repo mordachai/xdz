@@ -233,7 +233,7 @@ export default class CharacterSheet extends XDZActorSheet {
     const item = this.actor.items.get(li?.dataset.itemId);
     if (!item) return;
     const equipped = !item.system.equipped;
-    if (equipped) {
+    if (equipped && item.type === 'weapon') {
       // Exclusivity cuts both ways: equipping this weapon kicks out any
       // other equipped weapon if EITHER side is marked exclusive — a
       // Heavy Gun (exclusive) already equipped must drop when you equip a

@@ -13,13 +13,17 @@
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "xdz": {
+      "isStarterGear": true
+    }
+  },
   "_stats": {
     "coreVersion": "14.365",
     "systemId": "xdz",
-    "systemVersion": "1.0.0",
+    "systemVersion": "2.3.1",
     "createdTime": 1786800000000,
-    "modifiedTime": 1786800000000,
+    "modifiedTime": 1787515512587,
     "lastModifiedBy": "P0vokdR1GDvHsok3",
     "compendiumSource": null,
     "duplicateSource": null,

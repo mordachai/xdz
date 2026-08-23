@@ -105,7 +105,28 @@
 
     "Gear": {
       "Quantity": "Quantity",
+      "Equipped": "Equipped",
+      "EquipTooltip": "Equip (enables item effects, e.g. Night Vision)",
       "Description": "Description"
+    },
+
+    "Item": {
+      "StarterGear": "Starter Gear"
+    },
+
+    "ItemPicker": {
+      "Title": "Add Item",
+      "Tab": {
+        "gear": "Gear",
+        "weapon": "Weapon"
+      },
+      "Search": "Search...",
+      "StarterOnly": "Starter Gear only",
+      "Add": "Add to sheet",
+      "Empty": "No items match.",
+      "OpenTooltip": "Double-click to open",
+      "MarkStarter": "Mark as Starter Gear",
+      "MarkStarterLocked": "Unlock this compendium to edit Starter Gear"
     },
 
     "Xeno": {
@@ -174,6 +195,53 @@
       "RegionExit": "Exit {n}",
       "RegionTeleport": "Teleport",
       "LocationsSceneNameLetter": "Locations {letter}"
+    },
+
+    "TokenDefaults": {
+      "Title": "Token Defaults",
+      "SectionToggleHint": "Uncheck to skip this section — its settings won't be touched on Apply.",
+      "LegendGeneral": "General",
+      "MatchName": "Set token name = character name",
+      "DisplayName": "Display Name",
+      "Disposition": "Disposition",
+      "LockRotation": "Lock Rotation",
+      "LegendSight": "Vision",
+      "SightEnabled": "Sight Enabled",
+      "SightRange": "Range",
+      "SightAngle": "Angle",
+      "LegendRing": "Dynamic Ring",
+      "RingEnabled": "Ring Enabled",
+      "RingColor": "Ring Color",
+      "RingBackground": "Background Color",
+      "UsePlayerColor": "Set to player color",
+      "UsePlayerColorHint": "Overrides both colors above with each Actor's owning player's assigned color.",
+      "LegendSize": "Size",
+      "Width": "Width",
+      "Height": "Height",
+      "Depth": "Depth",
+      "LegendTexture": "Texture",
+      "TextureFit": "Fit",
+      "ScaleX": "Scale X",
+      "ScaleY": "Scale Y",
+      "LegendTemplates": "Templates",
+      "LoadTemplate": "Load Template",
+      "NoTemplate": "— Select —",
+      "SaveTemplateName": "Template Name",
+      "SaveTemplate": "Save",
+      "LegendTargets": "Apply To",
+      "Types": {
+        "commando": "Commando",
+        "character": "Character",
+        "npc": "NPC",
+        "xeno": "Xeno",
+        "vehicle": "Vehicle"
+      },
+      "MatchCount": "{count} actor(s) match the selected types.",
+      "Apply": "Apply & Sync Scenes",
+      "NoTargets": "No actors selected.",
+      "NoSections": "No sections enabled — check at least one section to apply.",
+      "NeedTemplateName": "Enter a template name before saving.",
+      "Applied": "Updated {actors} actor(s), synced {tokens} placed token(s) across all scenes."
     },
 
     "MissionGenerator": {

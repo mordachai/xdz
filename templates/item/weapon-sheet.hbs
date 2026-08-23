@@ -20,6 +20,10 @@
         <input type="checkbox" name="system.discardOthersOnEquip" {{#if system.discardOthersOnEquip}}checked{{/if}} {{#unless editable}}disabled{{/unless}}>
         <span class="xdz-field-label">{{localize 'XDZ.Weapon.DiscardOthers'}}</span>
       </label>
+      <label class="xdz-field xdz-field-inline">
+        <input type="checkbox" name="flags.xdz.isStarterGear" {{#if starterGear}}checked{{/if}} {{#unless editable}}disabled{{/unless}}>
+        <span class="xdz-field-label">{{localize 'XDZ.Item.StarterGear'}}</span>
+      </label>
     </div>
 
     <div class="xdz-field-row">

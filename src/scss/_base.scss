@@ -144,3 +144,52 @@
   margin-left: auto;
   &:hover { color: $xdz-red; }
 }
+
+.xdz-map-generator-body {
+  margin: 10px;
+}
+
+.application.token-defaults .window-content {
+  overflow-y: auto;
+  @extend %xdz-thin-scrollbar;
+}
+
+.xdz-token-defaults-body {
+  margin: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  fieldset { margin: 0; }
+
+  color-picker { flex: 1; }
+}
+
+.xdz-token-defaults-section-label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+}
+
+.xdz-token-defaults-section-disabled > :not(legend) {
+  opacity: 0.5;
+}
+
+.xdz-token-defaults-type-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.9rem;
+  margin-bottom: 0.4rem;
+}
+
+.xdz-token-defaults-match-count {
+  margin: 0;
+  font-size: 0.8em;
+  opacity: 0.7;
+}
+
+.xdz-token-defaults-apply {
+  width: 100%;
+  padding: 0.5rem;
+}

@@ -5,6 +5,56 @@ import TnTracker from '../apps/tn-tracker.mjs';
  */
 export default class XDZItem extends Item {
   /**
+   * Keep this item's own embedded ActiveEffects (e.g. Night Vision Goggles'
+   * darkvision, Tactical Light's token light) in lockstep with its equipped
+   * state — enabled while equipped, disabled otherwise. Only items with an
+   * `equipped` field (gear, weapon) carry this; other types have no equipped
+   * toggle to sync from. Runs only on the client that made the change,
+   * matching the usual single-writer pattern for update-triggered follow-up
+   * writes.
+   * @override
+   */
+  async _onUpdate(data, options, userId) {
+    super._onUpdate(data, options, userId);
+    if (game.user.id !== userId) return;
+    if (!foundry.utils.hasProperty(data, 'system.equipped') || !('equipped' in this.system)) return;
+
+    const disabled = !this.system.equipped;
+    const tokenKeys = new Set();
+    for (const e of this.effects) {
+      for (const c of e.changes) {
+        if (c.key.startsWith('prototypeToken.')) tokenKeys.add(c.key.split('.')[1]);
+      }
+    }
+    const updates = this.effects.filter((e) => e.disabled !== disabled).map((e) => ({ _id: e.id, disabled }));
+    if (updates.length) await this.updateEmbeddedDocuments('ActiveEffect', updates);
+
+    // ActiveEffects with a "prototypeToken.*" key only ever patch the Actor's
+    // prototype (the template for *new* tokens) — Foundry never propagates
+    // that onto tokens already placed on a scene. Push the now-current
+    // prototype fields (sight, light, ...) onto every placed token of this
+    // actor so equipping gear like Night Vision Goggles or a Tactical Light
+    // actually changes vision/light in play, not just for tokens dropped
+    // after the fact.
+    if (tokenKeys.size && this.actor) await this.constructor._syncPrototypeToTokens(this.actor, tokenKeys);
+  }
+
+  /** Push the given actor prototypeToken.<key> fields onto every placed Token of that actor, across all scenes. @private */
+  static async _syncPrototypeToTokens(actor, keys) {
+    // toObject() defaults to *source* data — pass false for the current,
+    // AE-overlaid values (what setProperty() from applyActiveEffects wrote
+    // onto the live document), not the pre-effect baseline.
+    const proto = actor.prototypeToken.toObject(false);
+    const patch = {};
+    for (const key of keys) patch[key] = proto[key];
+
+    for (const scene of game.scenes) {
+      const updates = scene.tokens.filter((t) => t.actorId === actor.id).map((t) => ({ _id: t.id, ...patch }));
+      if (updates.length) await scene.updateEmbeddedDocuments('Token', updates);
+    }
+  }
+
+  /**
    * Roll a weapon's to-hit check: 1d20 + Weapons Training vs Target. On a
    * success, either posts damage-row follow-up buttons or immediately rolls
    * damage (enemies destroyed) too, per the "Roll Damage Automatically"

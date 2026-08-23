@@ -1,3 +1,5 @@
+import ItemPicker from '../../apps/item-picker.mjs';
+
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
 
@@ -17,6 +19,7 @@ export default class XDZActorSheet extends HandlebarsApplicationMixin(ActorSheet
       itemCreate: this._onItemCreate,
       itemEdit: this._onItemEdit,
       itemDelete: this._onItemDelete,
+      openItemPicker: this._onOpenItemPicker,
       rollTraining: this._onRollTraining,
       rollResistance: this._onRollResistance,
     },
@@ -64,6 +67,10 @@ export default class XDZActorSheet extends HandlebarsApplicationMixin(ActorSheet
     const li = target.closest('[data-item-id]');
     const item = this.actor.items.get(li?.dataset.itemId);
     return item?.delete();
+  }
+
+  static async _onOpenItemPicker(event, target) {
+    return new ItemPicker({ actor: this.actor, tab: target.dataset.type }).render(true);
   }
 
   static async _onRollTraining(event, target) {

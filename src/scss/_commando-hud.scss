@@ -612,6 +612,8 @@
   white-space: nowrap;
 }
 
+.xdz-cmdhud-gear-chip-equip { flex: none; }
+
 .xdz-cmdhud-gear-chip-name {
   cursor: pointer;
   &:hover { color: var(--xdz-cmdhud-accent); }

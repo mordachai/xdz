@@ -90,11 +90,11 @@
     },
     "ca1d1532032dcd2a": {
       "name": "Pod de Munição Estendida",
-      "description": "Recarregue a cada três rajadas em vez de duas."
+      "description": "Seus pentes de munição ganham +2 de MUNIÇÃO para sua arma inicial."
     },
     "492d3768e600d796": {
       "name": "Blindagem Extra",
-      "description": "Adiciona 10 PV (aumenta o máximo de Ferimentos em 1)."
+      "description": "Aumenta o máximo de Ferimentos em 1."
     },
     "7a3f92e4c815b0d6": {
       "name": "Refletores",
@@ -110,7 +110,7 @@
     },
     "c90a8e298b960d2b": {
       "name": "Munição de Alta Velocidade",
-      "description": "Armas padrão carregadas com essa munição causam dano de destruição D8 em vez de seu dado usual."
+      "description": "Armas padrão carregadas com essa munição causam dano de destruição com 1 grau de dado a mais que o usual (D4 &gt; D6, D6 &gt; D8, e assim por diante)."
     },
     "20107ee760f29a23": {
       "name": "Posição Defensiva",
@@ -194,7 +194,7 @@
     },
     "bf7cd1c3a549afd5": {
       "name": "Ataduras QuickClot",
-      "description": "Cure um alvo instantaneamente com bônus de D4 em Medicina, sem necessidade de rolagem."
+      "description": "Faça uma rolagem FÁCIL de Medicina para curar 1D4 Ferimentos de um alvo."
     },
     "823b49ca9f0f8a1b": {
       "name": "Rádio Comunicador",

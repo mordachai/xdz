@@ -91,7 +91,7 @@
       <button type="button" class="xdz-page-nav" data-action="loadoutNext" {{#unless loadoutMultiPage}}disabled{{/unless}}>
         <i class="fa-solid fa-chevron-right"></i>
       </button>
-      <button type="button" class="xdz-title-add" data-action="itemCreate" data-type="weapon" title="{{localize 'XDZ.Actor.AddWeapon'}}">
+      <button type="button" class="xdz-title-add" data-action="openItemPicker" data-type="weapon" title="{{localize 'XDZ.Actor.AddWeapon'}}">
         <i class="fa-solid fa-plus"></i>
       </button>
     </h2>
@@ -104,13 +104,17 @@
 
     <h2 class="xdz-loadout-title xdz-gear-title">
       <span>{{localize 'XDZ.Actor.Gear'}}</span>
-      <button type="button" class="xdz-title-add" data-action="itemCreate" data-type="gear" title="{{localize 'XDZ.Actor.AddGear'}}">
+      <button type="button" class="xdz-title-add" data-action="openItemPicker" data-type="gear" title="{{localize 'XDZ.Actor.AddGear'}}">
         <i class="fa-solid fa-plus"></i>
       </button>
     </h2>
     <ul class="xdz-gear-list">
       {{#each gear}}
         <li class="xdz-gear-item" data-item-id="{{this.id}}">
+          <label class="xdz-equip-radio" title="{{localize 'XDZ.Gear.EquipTooltip'}}">
+            <input type="radio" data-action="toggleEquip" {{#if this.system.equipped}}checked{{/if}}>
+            <span></span>
+          </label>
           <span class="xdz-gear-name" data-action="itemEdit">{{this.name}}</span>
           <a class="xdz-item-delete" data-action="itemDelete"><i class="fa-solid fa-trash"></i></a>
         </li>

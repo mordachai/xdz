@@ -1,0 +1,37 @@
+<div class="xdz-item-picker">
+  <div class="xdz-item-picker-tabs">
+    {{#each tabs}}
+      <button type="button" class="xdz-item-picker-tab{{#if active}} active{{/if}}" data-action="pickerTab" data-tab="{{key}}">{{label}}</button>
+    {{/each}}
+  </div>
+
+  <div class="xdz-item-picker-controls">
+    <input type="text" name="search" class="xdz-item-picker-search" placeholder="{{localize 'XDZ.ItemPicker.Search'}}">
+    <label class="xdz-field xdz-field-inline xdz-item-picker-starter-filter">
+      <input type="checkbox" name="starterOnly" {{#if starterOnly}}checked{{/if}}>
+      <span>{{localize 'XDZ.ItemPicker.StarterOnly'}}</span>
+    </label>
+  </div>
+
+  <ul class="xdz-item-picker-list">
+    {{#each rows}}
+      <li class="xdz-item-picker-row" draggable="true" data-uuid="{{this.uuid}}" data-starter="{{this.starter}}" data-search="{{this.search}}">
+        <img class="xdz-item-picker-icon" src="{{this.img}}" alt="{{this.name}}" data-tooltip="{{localize 'XDZ.ItemPicker.OpenTooltip'}}">
+        <div class="xdz-item-picker-info">
+          <span class="xdz-item-picker-name">{{this.name}}</span>
+          {{#if this.description}}<span class="xdz-item-picker-desc">{{this.description}}</span>{{/if}}
+        </div>
+        {{#if ../isGM}}
+          <label class="xdz-item-picker-starter-toggle" data-tooltip="{{#if this.locked}}{{localize 'XDZ.ItemPicker.MarkStarterLocked'}}{{else}}{{localize 'XDZ.ItemPicker.MarkStarter'}}{{/if}}">
+            <input type="checkbox" data-action="pickerStarter" {{#if this.starter}}checked{{/if}} {{#if this.locked}}disabled{{/if}}>
+          </label>
+        {{/if}}
+        <button type="button" class="xdz-item-picker-add" data-action="pickerAdd" data-tooltip="{{localize 'XDZ.ItemPicker.Add'}}">
+          <i class="fa-solid fa-plus"></i>
+        </button>
+      </li>
+    {{/each}}
+  </ul>
+
+  <p class="xdz-item-picker-empty">{{localize 'XDZ.ItemPicker.Empty'}}</p>
+</div>

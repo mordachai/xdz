@@ -5,7 +5,7 @@
   "img": "icons/containers/boxes/crate-tech-silver.webp",
   "system": {
     "quantity": 1,
-    "description": "Standard weapons loaded with these rounds deal D8 destroy damage instead of their usual die."
+    "description": "Standard weapons loaded with these rounds deal +1 die tier destroy damage instead of their usual die (D4 &gt; D6, D6 &gt; D8, and so on)."
   },
   "effects": [],
   "folder": null,
@@ -13,13 +13,17 @@
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "xdz": {
+      "isStarterGear": false
+    }
+  },
   "_stats": {
     "coreVersion": "14.365",
     "systemId": "xdz",
-    "systemVersion": "1.0.0",
+    "systemVersion": "2.3.1",
     "createdTime": 1786800000000,
-    "modifiedTime": 1786800000000,
+    "modifiedTime": 1787515075598,
     "lastModifiedBy": "P0vokdR1GDvHsok3",
     "compendiumSource": null,
     "duplicateSource": null,

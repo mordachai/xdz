@@ -7,19 +7,93 @@
     "quantity": 1,
     "description": "Weapon-mounted light. Illuminates a small area ahead, cuts through darkness at close range."
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "taclight0act1v10",
+      "name": "Tactical Light Active",
+      "img": "icons/containers/boxes/crate-tech-silver.webp",
+      "disabled": true,
+      "transfer": true,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "tint": "#ffffff",
+      "flags": {},
+      "statuses": [],
+      "_stats": {
+        "coreVersion": "14.365",
+        "systemId": "xdz",
+        "systemVersion": "1.0.0",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "system": {
+        "changes": [
+          {
+            "key": "prototypeToken.light.bright",
+            "value": 15,
+            "priority": 20,
+            "type": "override"
+          },
+          {
+            "key": "prototypeToken.light.dim",
+            "value": 30,
+            "priority": 20,
+            "type": "override"
+          },
+          {
+            "key": "prototypeToken.light.angle",
+            "value": 70,
+            "priority": 20,
+            "type": "override"
+          },
+          {
+            "key": "prototypeToken.light.color",
+            "value": "#a8d8ff",
+            "priority": 20,
+            "type": "override"
+          },
+          {
+            "key": "prototypeToken.light.alpha",
+            "value": 0.35,
+            "priority": 20,
+            "type": "override"
+          }
+        ]
+      },
+      "type": "base",
+      "start": null,
+      "description": "",
+      "origin": null,
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "_key": "!items.effects!5d94a7c1b3e08f62.taclight0act1v10"
+    }
+  ],
   "folder": null,
   "sort": 5900000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "xdz": {
+      "isStarterGear": true
+    }
+  },
   "_stats": {
     "coreVersion": "14.365",
     "systemId": "xdz",
-    "systemVersion": "1.0.0",
+    "systemVersion": "2.3.1",
     "createdTime": 1786800000000,
-    "modifiedTime": 1786800000000,
+    "modifiedTime": 1787515561854,
     "lastModifiedBy": "P0vokdR1GDvHsok3",
     "compendiumSource": null,
     "duplicateSource": null,

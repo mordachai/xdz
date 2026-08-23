@@ -1,0 +1,38 @@
+{
+  "xdz": {
+    "aliases": {
+      "Lanterna Tática": "Tactical Light",
+      "Refletores": "Floodlights"
+    },
+    "sources": {
+      "Tactical Light": {
+        "type": "equipment",
+        "consumable": false,
+        "light": [
+          {
+            "bright": 15,
+            "dim": 30,
+            "angle": 70,
+            "color": "#a8d8ff",
+            "alpha": 0.35,
+            "animation": { "type": "none" }
+          }
+        ]
+      },
+      "Floodlights": {
+        "type": "equipment",
+        "consumable": false,
+        "light": [
+          {
+            "bright": 40,
+            "dim": 60,
+            "angle": 360,
+            "color": "#f4f1de",
+            "alpha": 0.25,
+            "animation": { "type": "none" }
+          }
+        ]
+      }
+    }
+  }
+}

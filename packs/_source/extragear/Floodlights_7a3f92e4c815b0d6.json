@@ -7,19 +7,93 @@
     "quantity": 1,
     "description": "Deployable floodlights that fully illuminate one entire LOCATION."
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "floodlgt0activ01",
+      "name": "Floodlights Active",
+      "img": "icons/containers/boxes/crate-tech-silver.webp",
+      "disabled": true,
+      "transfer": true,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "tint": "#ffffff",
+      "flags": {},
+      "statuses": [],
+      "_stats": {
+        "coreVersion": "14.365",
+        "systemId": "xdz",
+        "systemVersion": "1.0.0",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "system": {
+        "changes": [
+          {
+            "key": "prototypeToken.light.bright",
+            "value": 40,
+            "priority": 20,
+            "type": "override"
+          },
+          {
+            "key": "prototypeToken.light.dim",
+            "value": 60,
+            "priority": 20,
+            "type": "override"
+          },
+          {
+            "key": "prototypeToken.light.angle",
+            "value": 360,
+            "priority": 20,
+            "type": "override"
+          },
+          {
+            "key": "prototypeToken.light.color",
+            "value": "#f4f1de",
+            "priority": 20,
+            "type": "override"
+          },
+          {
+            "key": "prototypeToken.light.alpha",
+            "value": 0.25,
+            "priority": 20,
+            "type": "override"
+          }
+        ]
+      },
+      "type": "base",
+      "start": null,
+      "description": "",
+      "origin": null,
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "_key": "!items.effects!7a3f92e4c815b0d6.floodlgt0activ01"
+    }
+  ],
   "folder": null,
   "sort": 5700000,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "xdz": {
+      "isStarterGear": true
+    }
+  },
   "_stats": {
     "coreVersion": "14.365",
     "systemId": "xdz",
-    "systemVersion": "1.0.0",
+    "systemVersion": "2.3.1",
     "createdTime": 1786800000000,
-    "modifiedTime": 1786800000000,
+    "modifiedTime": 1787514956233,
     "lastModifiedBy": "P0vokdR1GDvHsok3",
     "compendiumSource": null,
     "duplicateSource": null,

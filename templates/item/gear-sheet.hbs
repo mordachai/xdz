@@ -11,10 +11,20 @@
   </header>
 
   <div class="xdz-item-body">
-    <label class="xdz-field">
-      <span class="xdz-field-label">{{localize 'XDZ.Gear.Quantity'}}</span>
-      <input type="number" name="system.quantity" value="{{system.quantity}}" min="0" {{#unless editable}}disabled{{/unless}}>
-    </label>
+    <div class="xdz-field-row">
+      <label class="xdz-field">
+        <span class="xdz-field-label">{{localize 'XDZ.Gear.Quantity'}}</span>
+        <input type="number" name="system.quantity" value="{{system.quantity}}" min="0" {{#unless editable}}disabled{{/unless}}>
+      </label>
+      <label class="xdz-field xdz-field-inline">
+        <input type="checkbox" name="system.equipped" {{#if system.equipped}}checked{{/if}} {{#unless editable}}disabled{{/unless}}>
+        <span class="xdz-field-label">{{localize 'XDZ.Gear.Equipped'}}</span>
+      </label>
+      <label class="xdz-field xdz-field-inline">
+        <input type="checkbox" name="flags.xdz.isStarterGear" {{#if starterGear}}checked{{/if}} {{#unless editable}}disabled{{/unless}}>
+        <span class="xdz-field-label">{{localize 'XDZ.Item.StarterGear'}}</span>
+      </label>
+    </div>
 
     <label class="xdz-field">
       <span class="xdz-field-label">{{localize 'XDZ.Gear.Description'}}</span>

@@ -109,6 +109,10 @@
     <div class="xdz-cmdhud-gear-list">
       {{#each gear}}
         <span class="xdz-cmdhud-gear-chip" data-item-id="{{this.id}}">
+          <label class="xdz-cmdhud-equip xdz-cmdhud-gear-chip-equip" title="{{localize 'XDZ.Gear.EquipTooltip'}}">
+            <input type="radio" data-action="toggleEquip" {{#if this.system.equipped}}checked{{/if}}>
+            <span></span>
+          </label>
           <span class="xdz-cmdhud-gear-chip-name" data-action="itemEdit">{{this.name}}</span>
           <a class="xdz-cmdhud-gear-chip-delete" data-action="itemDelete"><i class="fa-solid fa-trash"></i></a>
         </span>

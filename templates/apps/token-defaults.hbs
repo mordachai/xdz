@@ -1,0 +1,183 @@
+<div class="xdz-token-defaults-body">
+  <fieldset>
+    <legend>
+      <label class="xdz-token-defaults-section-label" data-tooltip="{{localize "XDZ.TokenDefaults.SectionToggleHint"}}">
+        <input type="checkbox" class="xdz-token-defaults-section-toggle" data-section="general" checked>
+        {{localize "XDZ.TokenDefaults.LegendGeneral"}}
+      </label>
+    </legend>
+
+    <label class="xdz-field-inline">
+      <input type="checkbox" name="matchName" {{checked defaults.matchName}}>
+      {{localize "XDZ.TokenDefaults.MatchName"}}
+    </label>
+
+    <div class="xdz-field-row">
+      <div class="xdz-field">
+        <label class="xdz-field-label" for="xdz-td-displayName">{{localize "XDZ.TokenDefaults.DisplayName"}}</label>
+        <select id="xdz-td-displayName" name="displayName">
+          {{#each displayModes}}
+            <option value="{{this.value}}" {{#if (eq this.value ../defaults.displayName)}}selected{{/if}}>{{this.label}}</option>
+          {{/each}}
+        </select>
+      </div>
+      <div class="xdz-field">
+        <label class="xdz-field-label" for="xdz-td-disposition">{{localize "XDZ.TokenDefaults.Disposition"}}</label>
+        <select id="xdz-td-disposition" name="disposition">
+          {{#each dispositions}}
+            <option value="{{this.value}}" {{#if (eq this.value ../defaults.disposition)}}selected{{/if}}>{{this.label}}</option>
+          {{/each}}
+        </select>
+      </div>
+    </div>
+
+    <label class="xdz-field-inline">
+      <input type="checkbox" name="lockRotation" {{checked defaults.lockRotation}}>
+      {{localize "XDZ.TokenDefaults.LockRotation"}}
+    </label>
+  </fieldset>
+
+  <fieldset>
+    <legend>
+      <label class="xdz-token-defaults-section-label" data-tooltip="{{localize "XDZ.TokenDefaults.SectionToggleHint"}}">
+        <input type="checkbox" class="xdz-token-defaults-section-toggle" data-section="sight" checked>
+        {{localize "XDZ.TokenDefaults.LegendSight"}}
+      </label>
+    </legend>
+    <label class="xdz-field-inline">
+      <input type="checkbox" name="sightEnabled" {{checked defaults.sightEnabled}}>
+      {{localize "XDZ.TokenDefaults.SightEnabled"}}
+    </label>
+    <div class="xdz-field-row">
+      <div class="xdz-field">
+        <label class="xdz-field-label" for="xdz-td-sightRange">{{localize "XDZ.TokenDefaults.SightRange"}}</label>
+        <input type="number" id="xdz-td-sightRange" name="sightRange" value="{{defaults.sightRange}}" min="0" step="1">
+      </div>
+      <div class="xdz-field">
+        <label class="xdz-field-label" for="xdz-td-sightAngle">{{localize "XDZ.TokenDefaults.SightAngle"}}</label>
+        <input type="number" id="xdz-td-sightAngle" name="sightAngle" value="{{defaults.sightAngle}}" min="1" max="360" step="1">
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>
+      <label class="xdz-token-defaults-section-label" data-tooltip="{{localize "XDZ.TokenDefaults.SectionToggleHint"}}">
+        <input type="checkbox" class="xdz-token-defaults-section-toggle" data-section="ring" checked>
+        {{localize "XDZ.TokenDefaults.LegendRing"}}
+      </label>
+    </legend>
+    <label class="xdz-field-inline">
+      <input type="checkbox" name="ringEnabled" {{checked defaults.ringEnabled}}>
+      {{localize "XDZ.TokenDefaults.RingEnabled"}}
+    </label>
+    <div class="xdz-field-row">
+      <div class="xdz-field">
+        <label class="xdz-field-label" for="xdz-td-ringColor">{{localize "XDZ.TokenDefaults.RingColor"}}</label>
+        <color-picker id="xdz-td-ringColor" name="ringColor" value="{{defaults.ringColor}}"></color-picker>
+      </div>
+      <div class="xdz-field">
+        <label class="xdz-field-label" for="xdz-td-ringBackground">{{localize "XDZ.TokenDefaults.RingBackground"}}</label>
+        <color-picker id="xdz-td-ringBackground" name="ringBackground" value="{{defaults.ringBackground}}"></color-picker>
+      </div>
+    </div>
+    <label class="xdz-field-inline" data-tooltip="{{localize "XDZ.TokenDefaults.UsePlayerColorHint"}}">
+      <input type="checkbox" name="usePlayerColor" {{checked defaults.usePlayerColor}}>
+      {{localize "XDZ.TokenDefaults.UsePlayerColor"}}
+    </label>
+  </fieldset>
+
+  <fieldset>
+    <legend>
+      <label class="xdz-token-defaults-section-label" data-tooltip="{{localize "XDZ.TokenDefaults.SectionToggleHint"}}">
+        <input type="checkbox" class="xdz-token-defaults-section-toggle" data-section="size" checked>
+        {{localize "XDZ.TokenDefaults.LegendSize"}}
+      </label>
+    </legend>
+    <div class="xdz-field-row">
+      <div class="xdz-field">
+        <label class="xdz-field-label" for="xdz-td-width">{{localize "XDZ.TokenDefaults.Width"}}</label>
+        <input type="number" id="xdz-td-width" name="width" value="{{defaults.width}}" min="0.5" step="0.5">
+      </div>
+      <div class="xdz-field">
+        <label class="xdz-field-label" for="xdz-td-height">{{localize "XDZ.TokenDefaults.Height"}}</label>
+        <input type="number" id="xdz-td-height" name="height" value="{{defaults.height}}" min="0.5" step="0.5">
+      </div>
+      <div class="xdz-field">
+        <label class="xdz-field-label" for="xdz-td-depth">{{localize "XDZ.TokenDefaults.Depth"}}</label>
+        <input type="number" id="xdz-td-depth" name="depth" value="{{defaults.depth}}" min="0" step="0.5">
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>
+      <label class="xdz-token-defaults-section-label" data-tooltip="{{localize "XDZ.TokenDefaults.SectionToggleHint"}}">
+        <input type="checkbox" class="xdz-token-defaults-section-toggle" data-section="texture" checked>
+        {{localize "XDZ.TokenDefaults.LegendTexture"}}
+      </label>
+    </legend>
+    <div class="xdz-field-row">
+      <div class="xdz-field">
+        <label class="xdz-field-label" for="xdz-td-textureFit">{{localize "XDZ.TokenDefaults.TextureFit"}}</label>
+        <select id="xdz-td-textureFit" name="textureFit">
+          {{#each fitModes}}
+            <option value="{{this}}" {{#if (eq this ../defaults.textureFit)}}selected{{/if}}>{{this}}</option>
+          {{/each}}
+        </select>
+      </div>
+      <div class="xdz-field">
+        <label class="xdz-field-label" for="xdz-td-scaleX">{{localize "XDZ.TokenDefaults.ScaleX"}}</label>
+        <input type="number" id="xdz-td-scaleX" name="scaleX" value="{{defaults.scaleX}}" step="0.05">
+      </div>
+      <div class="xdz-field">
+        <label class="xdz-field-label" for="xdz-td-scaleY">{{localize "XDZ.TokenDefaults.ScaleY"}}</label>
+        <input type="number" id="xdz-td-scaleY" name="scaleY" value="{{defaults.scaleY}}" step="0.05">
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>{{localize "XDZ.TokenDefaults.LegendTemplates"}}</legend>
+    <div class="xdz-field-row xdz-field-row-baseline">
+      <div class="xdz-field">
+        <label class="xdz-field-label" for="xdz-td-templateSelect">{{localize "XDZ.TokenDefaults.LoadTemplate"}}</label>
+        <select id="xdz-td-templateSelect" name="templateSelect">
+          <option value="">{{localize "XDZ.TokenDefaults.NoTemplate"}}</option>
+          {{#each templates}}
+            <option value="{{this}}">{{this}}</option>
+          {{/each}}
+        </select>
+      </div>
+      <button type="button" class="xdz-btn" data-action="delete-template">
+        <i class="fa-solid fa-trash"></i>
+      </button>
+    </div>
+    <div class="xdz-field-row xdz-field-row-baseline">
+      <div class="xdz-field">
+        <label class="xdz-field-label" for="xdz-td-templateName">{{localize "XDZ.TokenDefaults.SaveTemplateName"}}</label>
+        <input type="text" id="xdz-td-templateName" name="templateName" placeholder="{{localize "XDZ.TokenDefaults.SaveTemplateName"}}">
+      </div>
+      <button type="button" class="xdz-btn" data-action="save-template">
+        <i class="fa-solid fa-floppy-disk"></i> {{localize "XDZ.TokenDefaults.SaveTemplate"}}
+      </button>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>{{localize "XDZ.TokenDefaults.LegendTargets"}}</legend>
+    <div class="xdz-token-defaults-type-row">
+      {{#each actorTypes}}
+        <label class="xdz-field-inline">
+          <input type="checkbox" class="xdz-token-defaults-type-toggle" data-type="{{this.type}}" {{checked this.active}}>
+          {{this.label}}
+        </label>
+      {{/each}}
+    </div>
+    <p class="xdz-token-defaults-match-count"></p>
+  </fieldset>
+
+  <button type="button" class="xdz-btn xdz-token-defaults-apply" data-action="apply">
+    <i class="fa-solid fa-ring"></i> {{localize "XDZ.TokenDefaults.Apply"}}
+  </button>
+</div>

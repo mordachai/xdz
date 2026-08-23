@@ -2,12 +2,12 @@ import XDZActor from './documents/actor.mjs';
 import XDZItem from './documents/item.mjs';
 import XDZCombat from './documents/combat.mjs';
 import { CommandoSheet, CharacterSheet, XenoSheet, NpcSheet, VehicleSheet, WeaponSheet, GearSheet } from './sheets/_module.mjs';
-import { TnTracker, RoundTimer, MapGenerator, CombatCarousel, CommandoHudApp, onUpdateWallDoorState } from './apps/_module.mjs';
+import { TnTracker, RoundTimer, MapGenerator, CombatCarousel, CommandoHudApp, TokenDefaults, onUpdateWallDoorState } from './apps/_module.mjs';
 import { appendToOrder } from './helpers/combat-groups.mjs';
 import { autoKillXenos } from './helpers/auto-kill.mjs';
 import { getStateDoc } from './helpers/table-state.mjs';
 import { isResponsibleClient } from './helpers/gm-election.mjs';
-import { rollEscalation, rollLocation, spawnXenos, spawnBreeder, spawnRogueCommandos, spawnWicked, spawnSwarm, areaLegends, rollAssets, lockDoors, xenoAttack, xenoAmbush, xenoPanic, hazardDeath, resolveXenoResistance, resolveXenoAmbushDamage } from './macros/_module.mjs';
+import { rollEscalation, rollLocation, spawnXenos, spawnBreeder, spawnRogueCommandos, spawnWicked, spawnSwarm, areaLegends, rollAssets, lockDoors, xenoAttack, xenoAmbush, xenoPanic, hazardDeath, resolveXenoResistance, resolveXenoAmbushDamage, openTokenDefaults } from './macros/_module.mjs';
 import { rollMission } from './helpers/mission-roll.mjs';
 import { XDZ } from './helpers/config.mjs';
 import * as models from './data/_module.mjs';
@@ -16,8 +16,8 @@ import XdzDoorControl from './canvas/door-control.mjs';
 globalThis.xdz = {
   documents: { XDZActor, XDZItem },
   applications: { CommandoSheet, CharacterSheet, XenoSheet, NpcSheet, VehicleSheet, WeaponSheet, GearSheet },
-  apps: { TnTracker, RoundTimer, MapGenerator, CombatCarousel, CommandoHudApp, tnTracker: null, timers: new Map(), combatCarousel: null },
-  macros: { rollEscalation, rollLocation, rollMission, spawnXenos, spawnBreeder, spawnRogueCommandos, spawnWicked, spawnSwarm, areaLegends, rollAssets, lockDoors, xenoAttack, xenoAmbush, xenoPanic, hazardDeath },
+  apps: { TnTracker, RoundTimer, MapGenerator, CombatCarousel, CommandoHudApp, TokenDefaults, tnTracker: null, timers: new Map(), combatCarousel: null },
+  macros: { rollEscalation, rollLocation, rollMission, spawnXenos, spawnBreeder, spawnRogueCommandos, spawnWicked, spawnSwarm, areaLegends, rollAssets, lockDoors, xenoAttack, xenoAmbush, xenoPanic, hazardDeath, openTokenDefaults },
   models,
   config: XDZ,
   /** Shared table-state JournalEntry (TN, timers, current mission type) — see table-state.mjs. Resolved once in the 'ready' hook. */
@@ -204,6 +204,15 @@ Hooks.once('init', function () {
     type: Object,
     default: {},
   });
+  // Named prototype-token setting bundles saved from the Token Defaults GM
+  // tool (apps/token-defaults.mjs) — { [name]: settingsObject }, world-scoped
+  // so every GM at the table sees the same saved templates.
+  game.settings.register('xdz', 'tokenDefaultTemplates', {
+    scope: 'world',
+    config: false,
+    type: Object,
+    default: {},
+  });
 
   const collections = foundry.documents.collections;
   const sheets = foundry.applications.sheets;
@@ -261,6 +270,8 @@ Hooks.once('init', function () {
     'systems/xdz/templates/chat/table-card.hbs',
     'systems/xdz/templates/chat/assets-card.hbs',
     'systems/xdz/templates/apps/map-generator.hbs',
+    'systems/xdz/templates/apps/token-defaults.hbs',
+    'systems/xdz/templates/apps/item-picker.hbs',
     'systems/xdz/templates/apps/combat-carousel.hbs',
     'systems/xdz/templates/apps/commando-hud.hbs',
     'systems/xdz/templates/journal/mission-objectives-page.hbs',

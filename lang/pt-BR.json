@@ -100,7 +100,28 @@
 
     "Gear": {
       "Quantity": "Quantidade",
+      "Equipped": "Equipado",
+      "EquipTooltip": "Equipar (ativa os efeitos do item, ex.: Visão Noturna)",
       "Description": "Descrição"
+    },
+
+    "Item": {
+      "StarterGear": "Equipamento Inicial"
+    },
+
+    "ItemPicker": {
+      "Title": "Adicionar Item",
+      "Tab": {
+        "gear": "Itens",
+        "weapon": "Armas"
+      },
+      "Search": "Pesquisar...",
+      "StarterOnly": "Apenas Equipamento Inicial",
+      "Add": "Adicionar à ficha",
+      "Empty": "Nenhum item encontrado.",
+      "OpenTooltip": "Clique duas vezes para abrir",
+      "MarkStarter": "Marcar como Equipamento Inicial",
+      "MarkStarterLocked": "Destrave este compêndio para editar Equipamento Inicial"
     },
 
     "Xeno": {
@@ -169,6 +190,53 @@
       "RegionExit": "Saída {n}",
       "RegionTeleport": "Teletransporte",
       "LocationsSceneNameLetter": "Localizações {letter}"
+    },
+
+    "TokenDefaults": {
+      "Title": "Padrões de Token",
+      "SectionToggleHint": "Desmarque para pular esta seção — suas configurações não serão alteradas ao Aplicar.",
+      "LegendGeneral": "Geral",
+      "MatchName": "Nome do token = nome do personagem",
+      "DisplayName": "Exibir Nome",
+      "Disposition": "Disposição",
+      "LockRotation": "Travar Rotação",
+      "LegendSight": "Visão",
+      "SightEnabled": "Visão Ativada",
+      "SightRange": "Alcance",
+      "SightAngle": "Ângulo",
+      "LegendRing": "Anel Dinâmico",
+      "RingEnabled": "Anel Ativado",
+      "RingColor": "Cor do Anel",
+      "RingBackground": "Cor de Fundo",
+      "UsePlayerColor": "Usar cor do jogador",
+      "UsePlayerColorHint": "Substitui as duas cores acima pela cor atribuída ao jogador dono de cada Ator.",
+      "LegendSize": "Tamanho",
+      "Width": "Largura",
+      "Height": "Altura",
+      "Depth": "Profundidade",
+      "LegendTexture": "Textura",
+      "TextureFit": "Ajuste",
+      "ScaleX": "Escala X",
+      "ScaleY": "Escala Y",
+      "LegendTemplates": "Modelos",
+      "LoadTemplate": "Carregar Modelo",
+      "NoTemplate": "— Selecionar —",
+      "SaveTemplateName": "Nome do Modelo",
+      "SaveTemplate": "Salvar",
+      "LegendTargets": "Aplicar Em",
+      "Types": {
+        "commando": "Comando",
+        "character": "Personagem",
+        "npc": "NPC",
+        "xeno": "Xeno",
+        "vehicle": "Veículo"
+      },
+      "MatchCount": "{count} ator(es) correspondem aos tipos selecionados.",
+      "Apply": "Aplicar e Sincronizar Cenas",
+      "NoTargets": "Nenhum ator selecionado.",
+      "NoSections": "Nenhuma seção ativada — marque ao menos uma seção para aplicar.",
+      "NeedTemplateName": "Digite um nome de modelo antes de salvar.",
+      "Applied": "{actors} ator(es) atualizado(s), {tokens} token(s) sincronizado(s) em todas as cenas."
     },
 
     "MissionGenerator": {
