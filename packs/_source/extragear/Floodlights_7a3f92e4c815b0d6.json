@@ -38,13 +38,13 @@
         "changes": [
           {
             "key": "prototypeToken.light.bright",
-            "value": 40,
+            "value": 7,
             "priority": 20,
             "type": "override"
           },
           {
             "key": "prototypeToken.light.dim",
-            "value": 60,
+            "value": 10,
             "priority": 20,
             "type": "override"
           },
