@@ -1051,7 +1051,7 @@ export default class MapGenerator extends HandlebarsApplicationMixin(Application
     });
   }
 
-  /** Create a Scene with the standard XDZ map settings (dark background, token vision on, no fog). `width`/`height` are already in pixels (see buildPitch). */
+  /** Create a Scene with the standard XDZ map settings (dark background, token vision on, no fog, global illumination on w/ threshold 0). `width`/`height` are already in pixels (see buildPitch). */
   static async #createSceneDoc({ name, width, height, folderId, flags }) {
     return Scene.create({
       name,
@@ -1063,6 +1063,8 @@ export default class MapGenerator extends HandlebarsApplicationMixin(Application
       padding: 0,
       tokenVision: true,
       fogExploration: false,
+      environment: { globalLight: { enabled: true, darkness: { max: 0 } } },
+      fog: { colors: { explored: '#002a52' } },
       flags: flags ?? {},
     });
   }

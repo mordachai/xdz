@@ -24,7 +24,24 @@
         <input type="checkbox" name="flags.xdz.isStarterGear" {{#if starterGear}}checked{{/if}} {{#unless editable}}disabled{{/unless}}>
         <span class="xdz-field-label">{{localize 'XDZ.Item.StarterGear'}}</span>
       </label>
+      <label class="xdz-field xdz-field-inline">
+        <input type="checkbox" name="system.isArmor" {{#if system.isArmor}}checked{{/if}} {{#unless editable}}disabled{{/unless}}>
+        <span class="xdz-field-label">{{localize 'XDZ.Gear.IsArmor'}}</span>
+      </label>
     </div>
+
+    {{#if system.isArmor}}
+    <div class="xdz-field-row">
+      <label class="xdz-field">
+        <span class="xdz-field-label">{{localize 'XDZ.Gear.ArmorValue'}}</span>
+        <input type="number" name="system.armor.value" value="{{system.armor.value}}" min="0" {{#unless editable}}disabled{{/unless}}>
+      </label>
+      <label class="xdz-field">
+        <span class="xdz-field-label">{{localize 'XDZ.Gear.ArmorMax'}}</span>
+        <input type="number" name="system.armor.max" value="{{system.armor.max}}" min="0" {{#unless editable}}disabled{{/unless}}>
+      </label>
+    </div>
+    {{/if}}
 
     <label class="xdz-field">
       <span class="xdz-field-label">{{localize 'XDZ.Gear.Description'}}</span>

@@ -39,6 +39,27 @@ export default class XDZItem extends Item {
     if (tokenKeys.size && this.actor) await this.constructor._syncPrototypeToTokens(this.actor, tokenKeys);
   }
 
+  /**
+   * Deleting an item removes its transferred ActiveEffects too (core
+   * Foundry), which reverts `actor.prototypeToken.*` — but same gap as
+   * _onUpdate: placed tokens never get that reversion pushed to them. Sync
+   * them back down so e.g. deleting equipped Night Vision Goggles actually
+   * restores normal vision on the token, not just on future ones.
+   * @override
+   */
+  async _onDelete(options, userId) {
+    super._onDelete(options, userId);
+    if (game.user.id !== userId) return;
+
+    const tokenKeys = new Set();
+    for (const e of this.effects) {
+      for (const c of e.changes) {
+        if (c.key.startsWith('prototypeToken.')) tokenKeys.add(c.key.split('.')[1]);
+      }
+    }
+    if (tokenKeys.size && this.actor) await this.constructor._syncPrototypeToTokens(this.actor, tokenKeys);
+  }
+
   /** Push the given actor prototypeToken.<key> fields onto every placed Token of that actor, across all scenes. @private */
   static async _syncPrototypeToTokens(actor, keys) {
     // toObject() defaults to *source* data — pass false for the current,

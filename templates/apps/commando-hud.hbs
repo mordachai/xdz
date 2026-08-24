@@ -23,6 +23,12 @@
             <div class="xdz-cmdhud-ecg-wave-row xdz-cmdhud-ecg-level-{{injuryLevel}}">
               <span class="xdz-cmdhud-ecg-wave"></span>
             </div>
+            {{#if armorMax}}
+              <span class="xdz-cmdhud-flag xdz-cmdhud-armor-flag">
+                {{localize 'XDZ.Actor.Armor'}}
+                <span class="xdz-cmdhud-value" data-action="bumpValue" data-scope="armor" data-max="{{armorMax}}">{{armorValue}}/{{armorMax}}</span>
+              </span>
+            {{/if}}
             <div class="xdz-cmdhud-ecg-pips">
               {{#each injuryPips}}
                 <span class="xdz-cmdhud-ecg-pip {{#if filled}}filled{{/if}}"
@@ -62,7 +68,13 @@
         <button type="button" class="xdz-cmdhud-page-nav" data-action="loadoutPrev" {{#unless loadoutMultiPage}}disabled{{/unless}}>
           <i class="fa-solid fa-chevron-left"></i>
         </button>
-        <span>{{localize 'XDZ.Actor.Loadout'}}</span>
+        {{#if isCharacter}}
+          <button type="button" class="xdz-cmdhud-title-add" data-action="openItemPicker" data-type="weapon" title="{{localize 'XDZ.Actor.AddWeapon'}}">
+            <span>{{localize 'XDZ.Actor.Loadout'}}</span><i class="fa-solid fa-plus"></i>
+          </button>
+        {{else}}
+          <span>{{localize 'XDZ.Actor.Loadout'}}</span>
+        {{/if}}
         <button type="button" class="xdz-cmdhud-page-nav" data-action="loadoutNext" {{#unless loadoutMultiPage}}disabled{{/unless}}>
           <i class="fa-solid fa-chevron-right"></i>
         </button>
@@ -105,7 +117,9 @@
   </div>
 
   <div class="xdz-cmdhud-gear-row">
-    <span class="xdz-cmdhud-panel-title">{{localize 'XDZ.Actor.Gear'}}</span>
+    <button type="button" class="xdz-cmdhud-panel-title xdz-cmdhud-title-add" data-action="openItemPicker" data-type="gear" title="{{localize 'XDZ.Actor.AddGear'}}">
+      <span>{{localize 'XDZ.Actor.Gear'}}</span><i class="fa-solid fa-plus"></i>
+    </button>
     <div class="xdz-cmdhud-gear-list">
       {{#each gear}}
         <span class="xdz-cmdhud-gear-chip" data-item-id="{{this.id}}">

@@ -5,6 +5,8 @@
   "img": "icons/containers/boxes/crate-tech-silver.webp",
   "system": {
     "quantity": 1,
+    "isArmor": true,
+    "armor": { "max": 1, "value": 1 },
     "description": "+1 Armor. Basic infantry protection."
   },
   "effects": [],

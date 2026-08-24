@@ -1,5 +1,5 @@
 import { show3d, createRolledMessage } from './location-roll.mjs';
-import { updateActorAsOwner } from '../helpers/relay-update.mjs';
+import { updateActorAsOwner, updateEmbeddedAsOwner } from '../helpers/relay-update.mjs';
 
 // Each xeno action posts one card per targeted PC, each with a button that
 // rolls that PC's matching resistance.
@@ -56,14 +56,35 @@ async function postXenoCard(data) {
 }
 
 /**
- * Adds `amount` injury points, clamped to the death threshold. Commando/character
- * only. Any connected player can trigger this (resolving a teammate's card,
- * not just their own) — updateActorAsOwner relays the write to the
- * responsible client when the clicking user doesn't own `actor`.
+ * Spends `amount` against the actor's equipped armor gear items first (in
+ * `actor.items` order — no stacking-priority UI exists to pick otherwise),
+ * then applies whatever's left as Injury points (clamped to the death
+ * threshold). `ignoresArmor` skips the armor soak entirely (armor-piercing
+ * attacks) — see `xenoAttack`/`xenoAmbush`/`xenoPanic`'s `opts` param.
+ * Commando/character only. Any connected player can trigger this (resolving
+ * a teammate's card, not just their own) — updateActorAsOwner/
+ * updateEmbeddedAsOwner relay the writes to the responsible client when the
+ * clicking user doesn't own `actor`.
  */
-async function applyInjury(actor, amount) {
-  const next = Math.min((actor.system.injuries?.value ?? 0) + amount, CONFIG.XDZ.injuryDeath);
-  await updateActorAsOwner(actor, { 'system.injuries.value': next });
+async function applyInjury(actor, amount, { ignoresArmor = false } = {}) {
+  let remaining = amount;
+  const itemUpdates = [];
+
+  if (!ignoresArmor) {
+    const armorItems = actor.items.filter((i) => i.type === 'gear' && i.system.isArmor && i.system.equipped && i.system.armor.value > 0);
+    for (const item of armorItems) {
+      if (remaining <= 0) break;
+      const absorbed = Math.min(item.system.armor.value, remaining);
+      remaining -= absorbed;
+      itemUpdates.push({ _id: item.id, 'system.armor.value': item.system.armor.value - absorbed });
+    }
+  }
+
+  if (itemUpdates.length) await updateEmbeddedAsOwner(actor, 'Item', itemUpdates);
+  if (remaining > 0) {
+    const next = Math.min((actor.system.injuries?.value ?? 0) + remaining, CONFIG.XDZ.injuryDeath);
+    await updateActorAsOwner(actor, { 'system.injuries.value': next });
+  }
 }
 
 /**
@@ -80,9 +101,11 @@ function getActionTokens() {
 /**
  * Shared entry point for the three hotbar macros below. Resolves tokens (see
  * `getActionTokens`), posts one card per commando/character among them; any
- * non-PC token is skipped. Warns if none resolve.
+ * non-PC token is skipped. Warns if none resolve. `ignoresArmor` flags this
+ * action as armor-piercing — carried on the card's button so the eventual
+ * applyInjury() call bypasses armor soak (see resolveXenoResistance).
  */
-async function postXenoAction(kind) {
+async function postXenoAction(kind, { ignoresArmor = false } = {}) {
   const def = ACTIONS[kind];
 
   const tokens = getActionTokens();
@@ -106,14 +129,20 @@ async function postXenoAction(kind) {
         actorUuid: actor.uuid,
         key: def.resistance,
         kind,
+        ignoresArmor,
       },
     });
   }
 }
 
-export const xenoAttack = () => postXenoAction('attack');
-export const xenoAmbush = () => postXenoAction('ambush');
-export const xenoPanic = () => postXenoAction('panic');
+/**
+ * Optional `{ ignoresArmor }` lets a GM build an armor-piercing variant of a
+ * xeno's attack — duplicate the hotbar macro and call e.g.
+ * `xdz.macros.xenoAttack({ ignoresArmor: true })`.
+ */
+export const xenoAttack = (opts) => postXenoAction('attack', opts);
+export const xenoAmbush = (opts) => postXenoAction('ambush', opts);
+export const xenoPanic = (opts) => postXenoAction('panic', opts);
 
 /**
  * Generic instant-death hazard (falls, explosions, vacuum exposure, etc.) —
@@ -162,7 +191,7 @@ export async function hazardDeath() {
  * - hazard: instant death — sets injuries straight to the death threshold,
  *   no damage roll (see hazardDeath() above).
  */
-export async function resolveXenoResistance(actorUuid, key, kind) {
+export async function resolveXenoResistance(actorUuid, key, kind, ignoresArmor = false) {
   const actor = await fromUuid(actorUuid);
   if (!actor) return;
 
@@ -170,7 +199,7 @@ export async function resolveXenoResistance(actorUuid, key, kind) {
   if (!result || result.success) return;
 
   if (kind === 'attack') {
-    await applyInjury(actor, 1);
+    await applyInjury(actor, 1, { ignoresArmor });
     await postXenoCard({
       title: game.i18n.localize('XDZ.Chat.XenoDamageTitle'),
       tag: game.i18n.localize('XDZ.Chat.XenoDamageTag'),
@@ -189,6 +218,7 @@ export async function resolveXenoResistance(actorUuid, key, kind) {
         action: 'xdzRollXenoAmbushDamage',
         label: game.i18n.localize('XDZ.Chat.XenoAmbushDamageButton'),
         actorUuid: actor.uuid,
+        ignoresArmor,
       },
     });
   } else if (kind === 'panic') {
@@ -212,13 +242,13 @@ export async function resolveXenoResistance(actorUuid, key, kind) {
 }
 
 /** Click handler for the Ambush follow-up's "Roll Damage (1d4)" button. */
-export async function resolveXenoAmbushDamage(actorUuid) {
+export async function resolveXenoAmbushDamage(actorUuid, ignoresArmor = false) {
   const actor = await fromUuid(actorUuid);
   if (!actor) return;
 
   const roll = await new Roll('1d4').evaluate();
   await show3d(roll);
-  await applyInjury(actor, roll.total);
+  await applyInjury(actor, roll.total, { ignoresArmor });
 
   const content = await renderXenoCard({
     title: game.i18n.localize('XDZ.Chat.XenoDamageTitle'),

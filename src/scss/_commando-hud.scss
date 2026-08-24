@@ -125,6 +125,26 @@
 
 .xdz-cmdhud-flag-dead { color: $xdz-red; }
 
+// Armor readout, sat to the right of the ECG wave on the Injury row (see
+// .xdz-cmdhud-injury grid below) — theme-colored like every other HUD
+// label, matching the main sheet's .xdz-armor-label. Plain text (no
+// bumpValue interaction) since it's a sum across possibly multiple equipped
+// armor items — nothing to unambiguously target from the HUD.
+.xdz-cmdhud-armor-flag {
+  grid-column: 3;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-left: 0;
+  color: var(--xdz-cmdhud-color);
+  white-space: nowrap;
+
+  .xdz-cmdhud-value {
+    font-size: 0.6rem;
+  }
+}
+
 /* -------------------------------------------- */
 /* Row 1: main (2fr) | weapons (1fr)             */
 /* -------------------------------------------- */
@@ -204,7 +224,7 @@
 
 .xdz-cmdhud-injury {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto 1fr auto;
   grid-template-rows: auto auto;
   column-gap: 0.5rem;
   row-gap: 0.15rem;
@@ -432,6 +452,32 @@
   color: var(--xdz-cmdhud-color);
   border-bottom: 1px solid color-mix(in srgb, var(--xdz-cmdhud-color) 40%, transparent);
   padding-bottom: 0.15rem;
+}
+
+// Gear/Loadout labels double as "+" add buttons in the HUD (no room for a
+// separate icon button like the main sheet's .xdz-title-add) — the plus
+// icon rides inline after the label text as a hover-revealed hint.
+.xdz-cmdhud-title-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  font-family: $xdz-font-display;
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--xdz-cmdhud-color);
+
+  i { font-size: 0.6rem; opacity: 0.55; transition: opacity 0.1s ease; }
+
+  &:hover {
+    color: var(--xdz-cmdhud-bright);
+    i { opacity: 1; }
+  }
 }
 
 .xdz-cmdhud-page-nav {

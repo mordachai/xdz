@@ -2,7 +2,7 @@ const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ApplicationV2 } = foundry.applications.api;
 
 /** Item types the picker can browse, in tab order. */
-const TABS = ['gear', 'weapon'];
+const TABS = ['gear', 'armor', 'weapon'];
 
 /**
  * Browse world + compendium Items (Gear / Weapon tabs) and add a copy to an
@@ -56,11 +56,13 @@ export default class ItemPicker extends HandlebarsApplicationMixin(ApplicationV2
    * content at document load, and a custom-fields index request isn't a
    * reliably translated path the way a full document fetch is. @private
    */
-  async _collect(type) {
+  async _collect(tab) {
+    const type = tab === 'armor' ? 'gear' : tab;
+    const wantArmor = tab === 'armor';
     const rows = [];
 
     for (const item of game.items) {
-      if (item.type !== type) continue;
+      if (item.type !== type || !!item.system.isArmor !== wantArmor) continue;
       rows.push(this._toRow(item.uuid, item.name, item.img, item.system.description, item.getFlag('xdz', 'isStarterGear'), false));
     }
 
@@ -68,7 +70,7 @@ export default class ItemPicker extends HandlebarsApplicationMixin(ApplicationV2
       if (pack.documentName !== 'Item') continue;
       const docs = await pack.getDocuments();
       for (const doc of docs) {
-        if (doc.type !== type) continue;
+        if (doc.type !== type || !!doc.system.isArmor !== wantArmor) continue;
         rows.push(this._toRow(doc.uuid, doc.name, doc.img, doc.system.description, doc.getFlag('xdz', 'isStarterGear'), pack.locked));
       }
     }

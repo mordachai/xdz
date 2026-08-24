@@ -179,7 +179,6 @@
   // beat-by-beat across 6 cells, each descending straight into its pip
   // (cells 1-5 progressively more arrhythmic, cell 6 a flatline).
   .xdz-ecg-panel {
-    position: relative;
     width: 100%;
     border: 1px solid;
     border-radius: 0.4rem;
@@ -187,6 +186,8 @@
     box-sizing: border-box;
   }
 
+  // Scoped to the Injury column only (not the whole panel) so it never
+  // floats over the Armor column beside it.
   .xdz-ecg-flag {
     @extend %xdz-display-text;
     position: absolute;
@@ -199,11 +200,63 @@
 
   .xdz-ecg-flag-dead { color: $xdz-red; text-shadow: 0 0 4px rgba($xdz-red, 0.5); }
 
+  // Two columns: Injury (ECG wave + pips, ~80%) beside a slim Armor cluster
+  // (~1/5 width, label above its own pip row) — Armor never grows the
+  // panel's height, it just rides alongside Injury. Armor is sourced from
+  // equipped armor gear items (see CommandoSheet._prepareContext), not an
+  // actor-level field.
   .xdz-ecg-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0.4rem;
+    width: 100%;
+  }
+
+  .xdz-ecg-main {
+    position: relative;
+    flex: 1 1 75%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .xdz-injury-pips {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
     gap: 0;
-    width: 100%;
+  }
+
+  // Label pinned to the top (same row the Injury flag occupies over in
+  // .xdz-ecg-main) via space-between, pips pinned to the bottom (level with
+  // the Injury pip row) — not stacked immediately above the pips. Hovering
+  // the label (a .xdz-hint-trigger) shows the equipped armor item name(s).
+  .xdz-armor-col {
+    flex: 0 0 25%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-left: 1px dotted;
+    padding-left: 0.3rem;
+  }
+
+  // Sized/weighted to match .xdz-ecg-flag (the DOWN/KIA badge) — Armor's
+  // label sits in that same top slot, on its own column instead of
+  // overlapping Injury's.
+  .xdz-armor-label {
+    @extend %xdz-display-text;
+    display: block;
+    font-weight: 800;
+    font-size: 0.65rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  .xdz-armor-pips {
+    display: flex;
+    gap: 1px;
   }
 
   // Spans by default are inline and ignore width/height — must be block
@@ -290,6 +343,14 @@
     transition: background-color 0.1s ease, opacity 0.1s ease;
 
     &:hover { opacity: 0.7; }
+  }
+
+  // Armor pips reuse .xdz-ecg-pip's exact look/theme-coloring (same class,
+  // see markup) — only the flex row needs its own sizing since .xdz-ecg-pip's
+  // default width:90% assumes the 6-column Injury grid, not a flex row.
+  .xdz-armor-pips .xdz-ecg-pip {
+    flex: 1 1 auto;
+    width: auto;
   }
 
   .xdz-compact-stats {
@@ -491,7 +552,7 @@
 
   .xdz-gear-item {
     display: flex;
-    align-items: center;
+    align-items: baseline;
     gap: 0.3rem;
     border: 1px solid;
     border-radius: 3px;

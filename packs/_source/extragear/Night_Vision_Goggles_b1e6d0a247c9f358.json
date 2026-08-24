@@ -37,12 +37,6 @@
       "system": {
         "changes": [
           {
-            "key": "prototypeToken.sight.range",
-            "value": 60,
-            "priority": 20,
-            "type": "add"
-          },
-          {
             "key": "prototypeToken.sight.visionMode",
             "value": "darkvision",
             "priority": 20,
@@ -51,6 +45,18 @@
           {
             "key": "prototypeToken.sight.color",
             "value": "#22ff22",
+            "priority": 20,
+            "type": "override"
+          },
+          {
+            "key": "prototypeToken.sight.range",
+            "value": 20,
+            "priority": 20,
+            "type": "add"
+          },
+          {
+            "key": "prototypeToken.sight.angle",
+            "value": 100,
             "priority": 20,
             "type": "override"
           }

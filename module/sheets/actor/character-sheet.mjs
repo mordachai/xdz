@@ -82,6 +82,21 @@ export default class CharacterSheet extends XDZActorSheet {
       filled: i < system.injuries.value,
     }));
 
+    // Armor is sourced from equipped armor gear items, not an actor field —
+    // pip count/fill are a sum across them (front-loaded, same spend order
+    // as applyInjury() in xeno-attacks.mjs); the label's hover shows which
+    // item(s) it's coming from. Pip filled = spent (same "filled = bad"
+    // convention as Injury), empty = still has capacity to absorb damage.
+    const armorItems = this.actor.items.filter((i) => i.type === 'gear' && i.system.isArmor && i.system.equipped);
+    const armorMax = armorItems.reduce((sum, i) => sum + i.system.armor.max, 0);
+    const armorValue = armorItems.reduce((sum, i) => sum + i.system.armor.value, 0);
+    const armorSpent = armorMax - armorValue;
+    context.armorPips = Array.fromRange(armorMax).map((i) => ({
+      index: i,
+      filled: i < armorSpent,
+    }));
+    context.armorItemNames = armorItems.map((i) => i.name).join(', ');
+
     // Full-width ECG strip swaps wholesale per injury level (1 = healthy, 6 = flatline).
     context.injuryLevel = Math.max(1, Math.min(system.injuries.value, CONFIG.XDZ.injuryDeath));
 
@@ -152,6 +167,27 @@ export default class CharacterSheet extends XDZActorSheet {
       const max = foundry.utils.getProperty(item.system, path.replace('.value', '.max')) ?? Infinity;
       const value = Math.clamp(current === index + 1 ? index : index + 1, 0, max);
       return item.update({ [`system.${path}`]: value });
+    }
+
+    if (target.dataset.scope === 'armor') {
+      // Armor pips are a sum across equipped armor gear items. Filled = spent
+      // (same "filled = bad" convention as Injury) — clicking a pip sets the
+      // spent total, converts back to remaining value, then redistributes
+      // that across the items in order (fill earliest first), same
+      // front-load convention applyInjury() uses to spend it
+      // (module/macros/xeno-attacks.mjs).
+      const armorItems = this.actor.items.filter((i) => i.type === 'gear' && i.system.isArmor && i.system.equipped);
+      const max = armorItems.reduce((sum, i) => sum + i.system.armor.max, 0);
+      const value = armorItems.reduce((sum, i) => sum + i.system.armor.value, 0);
+      const spent = max - value;
+      const newSpent = Math.clamp(spent === index + 1 ? index : index + 1, 0, max);
+      let remaining = max - newSpent;
+      const updates = armorItems.map((item) => {
+        const assigned = Math.min(remaining, item.system.armor.max);
+        remaining -= assigned;
+        return { _id: item.id, 'system.armor.value': assigned };
+      });
+      return this.actor.updateEmbeddedDocuments('Item', updates);
     }
 
     const isStatPath = path.startsWith('training.') || path.startsWith('resistances.');

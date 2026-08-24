@@ -495,7 +495,7 @@ Hooks.on('renderChatMessageHTML', async (message, html) => {
     button.addEventListener('click', async (event) => {
       event.preventDefault();
       button.disabled = true;
-      await resolveXenoResistance(button.dataset.actorUuid, button.dataset.key, button.dataset.kind);
+      await resolveXenoResistance(button.dataset.actorUuid, button.dataset.key, button.dataset.kind, button.dataset.ignoresArmor === 'true');
     });
   });
 
@@ -503,7 +503,7 @@ Hooks.on('renderChatMessageHTML', async (message, html) => {
     button.addEventListener('click', async (event) => {
       event.preventDefault();
       button.disabled = true;
-      await resolveXenoAmbushDamage(button.dataset.actorUuid);
+      await resolveXenoAmbushDamage(button.dataset.actorUuid, button.dataset.ignoresArmor === 'true');
     });
   });
 

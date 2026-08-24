@@ -51,6 +51,7 @@
       "Injury": "Ferimento",
       "InjuryHint1": "Uma vez caído, sofra 1 ferimento a cada turno.",
       "InjuryHint2": "Aliados curam 1 ferimento com um teste de Medicina.",
+      "Armor": "Armadura",
       "Down": "CAÍDO",
       "KIA": "MEA",
       "Training": "Treinamento",
@@ -102,6 +103,9 @@
       "Quantity": "Quantidade",
       "Equipped": "Equipado",
       "EquipTooltip": "Equipar (ativa os efeitos do item, ex.: Visão Noturna)",
+      "IsArmor": "É Armadura",
+      "ArmorValue": "Armadura",
+      "ArmorMax": "Armadura Máx.",
       "Description": "Descrição"
     },
 
@@ -113,6 +117,7 @@
       "Title": "Adicionar Item",
       "Tab": {
         "gear": "Itens",
+        "armor": "Armaduras",
         "weapon": "Armas"
       },
       "Search": "Pesquisar...",

@@ -142,6 +142,9 @@
 .xdz-item-delete {
   color: $xdz-steel-dark;
   margin-left: auto;
+
+  i {font-size: 0.75rem;}
+
   &:hover { color: $xdz-red; }
 }
 

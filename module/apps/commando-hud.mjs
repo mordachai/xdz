@@ -1,3 +1,5 @@
+import ItemPicker from './item-picker.mjs';
+
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
 
@@ -33,6 +35,7 @@ export default class CommandoHudApp extends HandlebarsApplicationMixin(ActorShee
       loadoutNext: this._onLoadoutNext,
       itemEdit: this._onItemEdit,
       itemDelete: this._onItemDelete,
+      openItemPicker: this._onOpenItemPicker,
       backToSheet: this._onBackToSheet,
     },
   };
@@ -71,6 +74,7 @@ export default class CommandoHudApp extends HandlebarsApplicationMixin(ActorShee
     context.actor = this.actor;
     context.system = system;
     context.theme = this.actor.getFlag('xdz', 'sheetTheme') ?? 'green';
+    context.isCharacter = this.actor.type === 'character';
 
     context.weapons = this.actor.items.filter((i) => i.type === 'weapon').map((item) => ({ item, system: item.system }));
     context.gear = this.actor.items.filter((i) => i.type === 'gear');
@@ -84,6 +88,10 @@ export default class CommandoHudApp extends HandlebarsApplicationMixin(ActorShee
       index: i,
       filled: i < system.injuries.value,
     }));
+
+    const armorItems = this.actor.items.filter((i) => i.type === 'gear' && i.system.isArmor && i.system.equipped);
+    context.armorMax = armorItems.reduce((sum, i) => sum + i.system.armor.max, 0);
+    context.armorValue = armorItems.reduce((sum, i) => sum + i.system.armor.value, 0);
 
     // Full-width ECG strip swaps wholesale per injury level (1 = healthy, 6 = flatline).
     context.injuryLevel = Math.max(1, Math.min(system.injuries.value, CONFIG.XDZ.injuryDeath));
@@ -153,6 +161,22 @@ export default class CommandoHudApp extends HandlebarsApplicationMixin(ActorShee
       const current = foundry.utils.getProperty(item.system, path) ?? 0;
       const value = Math.clamp(current + delta, 0, max);
       return item.update({ [`system.${path}`]: value });
+    }
+
+    if (target.dataset.scope === 'armor') {
+      // Same aggregate-across-equipped-armor + front-load redistribution as
+      // CommandoSheet._onSetPip's 'armor' scope, just delta-driven instead
+      // of index-driven.
+      const armorItems = this.actor.items.filter((i) => i.type === 'gear' && i.system.isArmor && i.system.equipped);
+      const armorMax = armorItems.reduce((sum, i) => sum + i.system.armor.max, 0);
+      const armorValue = armorItems.reduce((sum, i) => sum + i.system.armor.value, 0);
+      let remaining = Math.clamp(armorValue + delta, 0, armorMax);
+      const updates = armorItems.map((item) => {
+        const assigned = Math.min(remaining, item.system.armor.max);
+        remaining -= assigned;
+        return { _id: item.id, 'system.armor.value': assigned };
+      });
+      return this.actor.updateEmbeddedDocuments('Item', updates);
     }
 
     const current = foundry.utils.getProperty(this.actor.system, path) ?? 0;
@@ -237,6 +261,10 @@ export default class CommandoHudApp extends HandlebarsApplicationMixin(ActorShee
     const li = target.closest('[data-item-id]');
     const item = this.actor.items.get(li?.dataset.itemId);
     return item?.delete();
+  }
+
+  static async _onOpenItemPicker(event, target) {
+    return new ItemPicker({ actor: this.actor, tab: target.dataset.type }).render(true);
   }
 
   static async _onBackToSheet(event, target) {

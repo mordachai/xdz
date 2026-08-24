@@ -51,7 +51,7 @@
 }
 
 .xdz-item-picker-tab, .xdz-hud-label,
-.xdz-hud-label-input, .chat-message:has(.xdz-chatcard) .message-sender, .xdz-chatcard-table-name, .xdz-chatcard-status, .xdz-chatcard-divider-title, .xdz-chatcard-tag, .xdz-chatcard-title, .xdz-item-name, .xdz-chunk-title-link, .xdz-chunk-add, .xdz-chunk-edit-toggle, .xdz-briefing-num, .xdz-briefing-title, .xdz-mode-toggle, .xdz-commando-compact .xdz-ecg-flag, .xdz-weapon-name, .xdz-loadout-title, .xdz-status-flag, .xdz-block-title, .xdz-btn, .xdz-field-label {
+.xdz-hud-label-input, .chat-message:has(.xdz-chatcard) .message-sender, .xdz-chatcard-table-name, .xdz-chatcard-status, .xdz-chatcard-divider-title, .xdz-chatcard-tag, .xdz-chatcard-title, .xdz-item-name, .xdz-chunk-title-link, .xdz-chunk-add, .xdz-chunk-edit-toggle, .xdz-briefing-num, .xdz-briefing-title, .xdz-mode-toggle, .xdz-commando-compact .xdz-armor-label, .xdz-commando-compact .xdz-ecg-flag, .xdz-weapon-name, .xdz-loadout-title, .xdz-status-flag, .xdz-block-title, .xdz-btn, .xdz-field-label {
   font-family: "XDZ Audiowide", "Arial Narrow", "Oswald", "Segoe UI Semibold", sans-serif;
   text-transform: uppercase;
 }
@@ -181,6 +181,9 @@
 .xdz-item-delete {
   color: #6b675e;
   margin-left: auto;
+}
+.xdz-item-delete i {
+  font-size: 0.75rem;
 }
 .xdz-item-delete:hover {
   color: #a4362c;
@@ -1037,7 +1040,6 @@
   margin-bottom: 0.35rem;
 }
 .xdz-commando-compact .xdz-ecg-panel {
-  position: relative;
   width: 100%;
   border: 1px solid;
   border-radius: 0.4rem;
@@ -1057,10 +1059,44 @@
   text-shadow: 0 0 4px rgba(164, 54, 44, 0.5);
 }
 .xdz-commando-compact .xdz-ecg-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0.4rem;
+  width: 100%;
+}
+.xdz-commando-compact .xdz-ecg-main {
+  position: relative;
+  flex: 1 1 75%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.xdz-commando-compact .xdz-injury-pips {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   gap: 0;
-  width: 100%;
+}
+.xdz-commando-compact .xdz-armor-col {
+  flex: 0 0 25%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-left: 1px dotted;
+  padding-left: 0.3rem;
+}
+.xdz-commando-compact .xdz-armor-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: center;
+}
+.xdz-commando-compact .xdz-armor-pips {
+  display: flex;
+  gap: 1px;
 }
 .xdz-commando-compact .xdz-ecg-wave {
   display: block;
@@ -1132,6 +1168,10 @@
 }
 .xdz-commando-compact .xdz-ecg-pip:hover {
   opacity: 0.7;
+}
+.xdz-commando-compact .xdz-armor-pips .xdz-ecg-pip {
+  flex: 1 1 auto;
+  width: auto;
 }
 .xdz-commando-compact .xdz-compact-stats {
   display: grid;
@@ -1306,7 +1346,7 @@
 }
 .xdz-commando-compact .xdz-gear-item {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 0.3rem;
   border: 1px solid;
   border-radius: 3px;
@@ -1978,6 +2018,20 @@
   color: #a4362c;
 }
 
+.xdz-cmdhud-armor-flag {
+  grid-column: 3;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-left: 0;
+  color: var(--xdz-cmdhud-color);
+  white-space: nowrap;
+}
+.xdz-cmdhud-armor-flag .xdz-cmdhud-value {
+  font-size: 0.6rem;
+}
+
 /* -------------------------------------------- */
 /* Row 1: main (2fr) | weapons (1fr)             */
 /* -------------------------------------------- */
@@ -2067,7 +2121,7 @@
 
 .xdz-cmdhud-injury {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto 1fr auto;
   grid-template-rows: auto auto;
   column-gap: 0.5rem;
   row-gap: 0.15rem;
@@ -2310,6 +2364,33 @@
   color: var(--xdz-cmdhud-color);
   border-bottom: 1px solid color-mix(in srgb, var(--xdz-cmdhud-color) 40%, transparent);
   padding-bottom: 0.15rem;
+}
+
+.xdz-cmdhud-title-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  font-family: "XDZ Audiowide", "Arial Narrow", "Oswald", "Segoe UI Semibold", sans-serif;
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--xdz-cmdhud-color);
+}
+.xdz-cmdhud-title-add i {
+  font-size: 0.6rem;
+  opacity: 0.55;
+  transition: opacity 0.1s ease;
+}
+.xdz-cmdhud-title-add:hover {
+  color: var(--xdz-cmdhud-bright);
+}
+.xdz-cmdhud-title-add:hover i {
+  opacity: 1;
 }
 
 .xdz-cmdhud-page-nav {

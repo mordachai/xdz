@@ -54,6 +54,7 @@
       "Injury": "Injury",
       "InjuryHint1": "Once down, take 1 injury each turn.",
       "InjuryHint2": "Allies heal 1 injury with a Medical roll.",
+      "Armor": "Armor",
       "Down": "DOWN",
       "KIA": "KIA",
       "Training": "Training",
@@ -107,6 +108,9 @@
       "Quantity": "Quantity",
       "Equipped": "Equipped",
       "EquipTooltip": "Equip (enables item effects, e.g. Night Vision)",
+      "IsArmor": "Is Armor",
+      "ArmorValue": "Armor",
+      "ArmorMax": "Armor Max",
       "Description": "Description"
     },
 
@@ -118,6 +122,7 @@
       "Title": "Add Item",
       "Tab": {
         "gear": "Gear",
+        "armor": "Armor",
         "weapon": "Weapon"
       },
       "Search": "Search...",

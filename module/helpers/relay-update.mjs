@@ -8,6 +8,7 @@ import { isResponsibleClient } from './gm-election.mjs';
 // (the GM, or gm-election.mjs's elected stand-in) instead, same pattern
 // already used for autoKillXenos in xdz.mjs.
 const RELAY_EVENT = 'system.xdz.relayActorUpdate';
+const RELAY_EMBEDDED_EVENT = 'system.xdz.relayEmbeddedUpdate';
 
 Hooks.once('ready', () => {
   game.socket.on(RELAY_EVENT, async ({ uuid, changes } = {}) => {
@@ -15,10 +16,22 @@ Hooks.once('ready', () => {
     const actor = await fromUuid(uuid);
     if (actor) await actor.update(changes);
   });
+
+  game.socket.on(RELAY_EMBEDDED_EVENT, async ({ uuid, embeddedName, updates } = {}) => {
+    if (!isResponsibleClient()) return;
+    const actor = await fromUuid(uuid);
+    if (actor) await actor.updateEmbeddedDocuments(embeddedName, updates);
+  });
 });
 
 /** Applies `changes` to `actor`: directly if the current user owns it, otherwise relayed to the responsible client. */
 export async function updateActorAsOwner(actor, changes) {
   if (actor.isOwner) return actor.update(changes);
   game.socket.emit(RELAY_EVENT, { uuid: actor.uuid, changes });
+}
+
+/** Applies `updates` to `actor`'s embedded `embeddedName` documents (e.g. "Item"): directly if the current user owns the actor, otherwise relayed to the responsible client — same pattern as updateActorAsOwner. */
+export async function updateEmbeddedAsOwner(actor, embeddedName, updates) {
+  if (actor.isOwner) return actor.updateEmbeddedDocuments(embeddedName, updates);
+  game.socket.emit(RELAY_EMBEDDED_EVENT, { uuid: actor.uuid, embeddedName, updates });
 }

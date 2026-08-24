@@ -5,6 +5,8 @@
   "img": "icons/containers/boxes/crate-tech-silver.webp",
   "system": {
     "quantity": 1,
+    "isArmor": true,
+    "armor": { "max": 2, "value": 2 },
     "description": "+2 Armor. Built-in armored chassis plating with onboard floodlights."
   },
   "effects": [],
