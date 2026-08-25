@@ -21,6 +21,9 @@ export default class CombatCarousel extends HandlebarsApplicationMixin(Applicati
     actions: {
       prev: CombatCarousel._onPrev,
       next: CombatCarousel._onNext,
+      toggleCombat: CombatCarousel._onToggleCombat,
+      clearMovement: CombatCarousel._onClearMovement,
+      trackerSettings: CombatCarousel._onTrackerSettings,
     },
   };
 
@@ -103,6 +106,8 @@ export default class CombatCarousel extends HandlebarsApplicationMixin(Applicati
       xenosRows: CombatCarousel._chunk(xenosCards, xenosLimit),
       hasXenosGroup: xenosCards.length > 0,
       canAdvance: game.user.isGM || !gmOnly,
+      isGM: game.user.isGM,
+      started: combat.started,
       position,
       theme: game.settings.get('xdz', 'sheetTheme'),
     };
@@ -212,6 +217,23 @@ export default class CombatCarousel extends HandlebarsApplicationMixin(Applicati
     const index = combat.turns.findIndex((c) => c.id === id);
     if (index === -1 || index === combat.turn) return;
     await combat.update({ turn: index });
+  }
+
+  /** Toggle icon mirrors combat.started — start the encounter, or end it (core's endCombat() confirms + deletes). */
+  static async _onToggleCombat() {
+    const combat = game.combat;
+    if (!combat || !game.user.isGM) return;
+    return combat.started ? combat.endCombat() : combat.startCombat();
+  }
+
+  static async _onClearMovement() {
+    const combat = game.combat;
+    if (!combat || !game.user.isGM) return;
+    return combat.clearMovementHistories();
+  }
+
+  static _onTrackerSettings() {
+    return new foundry.applications.apps.CombatTrackerConfig().render({ force: true });
   }
 
   static async _onPrev() {

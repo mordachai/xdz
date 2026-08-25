@@ -1,5 +1,19 @@
 {{#if hasCombat}}
 <div class="xdz-carousel-bar">
+  {{#if isGM}}
+  <div class="xdz-carousel-controls">
+    <button type="button" class="xdz-carousel-icon-btn" data-action="toggleCombat" title="{{#if started}}{{localize 'XDZ.Combat.EndCombat'}}{{else}}{{localize 'XDZ.Combat.StartCombat'}}{{/if}}">
+      <i class="fa-solid {{#if started}}fa-stop{{else}}fa-play{{/if}}"></i>
+    </button>
+    <button type="button" class="xdz-carousel-icon-btn" data-action="clearMovement" title="{{localize 'XDZ.Combat.ClearMovement'}}">
+      <i class="fa-solid fa-shoe-prints"></i>
+    </button>
+    <button type="button" class="xdz-carousel-icon-btn" data-action="trackerSettings" title="{{localize 'XDZ.Combat.TrackerSettings'}}">
+      <i class="fa-solid fa-gear"></i>
+    </button>
+  </div>
+  {{/if}}
+
   <div class="xdz-carousel-nav-group">
     <button type="button" class="xdz-carousel-nav" data-action="prev" {{#unless canAdvance}}disabled{{/unless}} title="{{localize 'XDZ.Combat.Prev'}}">
       <i class="fa-solid fa-chevron-left"></i>

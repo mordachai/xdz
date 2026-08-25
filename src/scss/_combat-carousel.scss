@@ -391,6 +391,30 @@
   }
 }
 
+// GM-only strip (Start/End Combat, Clear Movement, Tracker Settings) ahead of
+// the leading Prev/Next group — bare icons, no button chrome, spread apart
+// with space-between instead of clustering like the nav/card controls.
+.xdz-carousel-controls {
+  display: flex;
+  flex-direction: row;
+  align-self: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.xdz-carousel-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.2rem;
+  background: none;
+  border: none;
+  color: var(--xdz-accent-dim);
+  cursor: pointer;
+
+  &:hover { color: var(--xdz-accent); text-shadow: 0 0 6px color-mix(in srgb, var(--xdz-accent) 70%, transparent); }
+}
+
 // Duplicated at both ends of the bar (see combat-carousel.hbs) so Prev/Next
 // are always in reach without crossing the whole strip to the other side.
 .xdz-carousel-nav-group {

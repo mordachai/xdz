@@ -138,6 +138,7 @@ Hooks.once('init', function () {
       sidebar: 'XDZ.Settings.CarouselPosition.Sidebar',
     },
     default: 'sidebar',
+    requiresReload: true,
     onChange: () => xdz.apps.combatCarousel?.render(),
   });
   // Destroy-die rolls (rollDamage) auto-kill that many points of xeno threat

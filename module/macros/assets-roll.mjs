@@ -1,4 +1,4 @@
-import { applyGmSecrecy, show3d, createRolledMessage } from './location-roll.mjs';
+import { applyGmSecrecy, createRolledMessage } from './location-roll.mjs';
 import { getMissionJournal, appendJournalPage } from '../helpers/journal-log.mjs';
 import { locTag } from '../helpers/mission-rolls.mjs';
 import { shuffleArray } from '../apps/map-generator.mjs';
@@ -27,7 +27,6 @@ export async function rollAssets() {
   if (!table) return ui.notifications.error(game.i18n.format('XDZ.Notifications.CouldNotLoadTable', { uuid: ASSETS_TABLE_UUID }));
 
   const countRoll = await new Roll('1d8').evaluate();
-  await show3d(countRoll);
   const type = xdz.state?.getFlag('xdz', 'currentMissionType') ?? 'colony';
   const pool = shuffleArray(CONFIG.XDZ.locations[type]);
 
@@ -36,7 +35,6 @@ export async function rollAssets() {
   const assets = [];
   for (let i = 0; i < countRoll.total; i++) {
     const { roll, results } = await table.roll();
-    await show3d(roll);
     assetRolls.push(roll);
     const result = results[0];
     const loc = pool[i % pool.length];

@@ -634,7 +634,11 @@
       "Xenos": "Xenos",
       "XenosTooltip": "Os Xenos agem — role para surgir, resolva os ataques, então avance.",
       "Prev": "Turno Anterior",
-      "Next": "Próximo Turno"
+      "Next": "Próximo Turno",
+      "StartCombat": "Iniciar Combate",
+      "EndCombat": "Encerrar Combate",
+      "ClearMovement": "Limpar Histórico de Movimento",
+      "TrackerSettings": "Configurações do Rastreador de Combate"
     }
   },
 

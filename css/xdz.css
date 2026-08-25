@@ -5154,6 +5154,29 @@
   color: color-mix(in srgb, var(--xdz-accent) 16%, transparent);
 }
 
+.xdz-carousel-controls {
+  display: flex;
+  flex-direction: row;
+  align-self: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.xdz-carousel-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.2rem;
+  background: none;
+  border: none;
+  color: var(--xdz-accent-dim);
+  cursor: pointer;
+}
+.xdz-carousel-icon-btn:hover {
+  color: var(--xdz-accent);
+  text-shadow: 0 0 6px color-mix(in srgb, var(--xdz-accent) 70%, transparent);
+}
+
 .xdz-carousel-nav-group {
   display: flex;
   align-items: center;

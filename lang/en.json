@@ -639,7 +639,11 @@
       "Xenos": "Xenos",
       "XenosTooltip": "The Xenos act — roll to spawn, resolve their attacks, then advance.",
       "Prev": "Previous Turn",
-      "Next": "Next Turn"
+      "Next": "Next Turn",
+      "StartCombat": "Start Combat",
+      "EndCombat": "End Combat",
+      "ClearMovement": "Clear Movement History",
+      "TrackerSettings": "Combat Tracker Settings"
     }
   },
 

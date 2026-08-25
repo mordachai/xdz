@@ -1,4 +1,4 @@
-import { rollLocationPoint, applyGmSecrecy, show3d, createRolledMessage } from './location-roll.mjs';
+import { rollLocationPoint, applyGmSecrecy, createRolledMessage } from './location-roll.mjs';
 
 const XENO_UUID = 'Compendium.xdz.npcs.Actor.oKmxj2SQr4elMOb6'; // Xeno (drone)
 const BREEDER_UUID = 'Compendium.xdz.npcs.Actor.jR4cSGznMxeiLvfz'; // Queen
@@ -97,9 +97,7 @@ export async function spawnXenos() {
   if (!canvas.scene) return ui.notifications.warn(game.i18n.localize('XDZ.Notifications.NoActiveScene'));
 
   const totalRoll = await new Roll('1d20').evaluate();
-  await show3d(totalRoll);
   const groupsRoll = await new Roll('1d4').evaluate();
-  await show3d(groupsRoll);
   const total = totalRoll.total;
   const groupCount = groupsRoll.total;
 
@@ -116,7 +114,7 @@ export async function spawnXenos() {
   const locationRolls = [];
 
   for (const count of counts) {
-    const { roll: locRoll, point, area, location, quadrantDie, quadrant, label, locationId } = await rollLocationPoint();
+    const { roll: locRoll, point, area, location, quadrantDie, quadrant, label, locationId } = await rollLocationPoint({ animate: false });
     locationRolls.push(locRoll);
     if (!point) continue;
 
@@ -173,7 +171,7 @@ export async function spawnBreeder() {
   });
   if (!confirmed) return;
 
-  const { roll: locRoll, point, area, location, quadrantDie, quadrant, label, locationId } = await rollLocationPoint();
+  const { roll: locRoll, point, area, location, quadrantDie, quadrant, label, locationId } = await rollLocationPoint({ animate: false });
   if (!point) return;
 
   const actor = await worldActor(BREEDER_UUID);
@@ -210,8 +208,7 @@ export async function spawnRogueCommandos() {
   if (!canvas.scene) return ui.notifications.warn(game.i18n.localize('XDZ.Notifications.NoActiveScene'));
 
   const countRoll = await new Roll('1d12').evaluate();
-  await show3d(countRoll);
-  const { roll: locRoll, point, area, location, quadrantDie, quadrant, label, locationId } = await rollLocationPoint();
+  const { roll: locRoll, point, area, location, quadrantDie, quadrant, label, locationId } = await rollLocationPoint({ animate: false });
   if (!point) return;
 
   const actor = await worldActor(ROGUE_COMMAND_UUID);
@@ -248,7 +245,7 @@ export async function spawnRogueCommandos() {
 export async function spawnWicked() {
   if (!canvas.scene) return ui.notifications.warn(game.i18n.localize('XDZ.Notifications.NoActiveScene'));
 
-  const { roll: locRoll, point, area, location, quadrantDie, quadrant, label, locationId } = await rollLocationPoint();
+  const { roll: locRoll, point, area, location, quadrantDie, quadrant, label, locationId } = await rollLocationPoint({ animate: false });
   if (!point) return;
 
   const actor = await worldActor(WICKED_UUID);
@@ -288,7 +285,6 @@ export async function spawnSwarm() {
   if (!point) return ui.notifications.warn(game.i18n.localize('XDZ.Notifications.NoCommandoTokens'));
 
   const countRoll = await new Roll('1d12').evaluate();
-  await show3d(countRoll);
   const actor = await worldActor(XENO_UUID);
   if (!actor) return ui.notifications.error(game.i18n.format('XDZ.Notifications.CouldNotLoadActor', { uuid: XENO_UUID }));
 
