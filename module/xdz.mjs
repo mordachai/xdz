@@ -411,8 +411,9 @@ Hooks.on('getSceneControlButtons', (controls) => {
   };
 });
 
-// Generated doors re-texture their leaf + frame Tile to match locked/closed/
-// open — see onUpdateWallDoorState. The leaf write is intentionally delayed
+// Generated doors re-texture their leaf + frame Tile and re-color their
+// paired AmbientLight to match locked/closed/open — see onUpdateWallDoorState.
+// The leaf write is intentionally delayed
 // past the slide duration: core recreates the DoorMesh (no tween) the moment
 // `animation.texture` changes, so swapping early turns the slide into an
 // instant snap. Fires for every Wall update world-wide; the function itself

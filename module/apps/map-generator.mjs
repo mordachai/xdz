@@ -170,8 +170,9 @@ const DOOR_WIDTH = 100;
 
 // Door leaf swapped in for the slide animation, and the static frame Tile
 // laid over the gap (see tools/door-mapper); the frame Tile is rotated 90°
-// for E/W edges. Both re-texture per the Wall's own `ds` (door state) —
-// see DOOR_LEAF_TEXTURES/DOOR_FRAME_TEXTURES and onUpdateWallDoorState.
+// for E/W edges. Leaf + frame both re-texture, and the paired AmbientLight
+// (DOOR_LIGHT_COLORS, see doorLight) re-colors, per the Wall's own `ds`
+// (door state) — see onUpdateWallDoorState.
 const DOOR_LEAF_TEXTURES = {
   [CONST.WALL_DOOR_STATES.CLOSED]: 'systems/xdz/assets/images/sliding_door_double-closed.webp',
   [CONST.WALL_DOOR_STATES.LOCKED]: 'systems/xdz/assets/images/sliding_door_double_locked.webp',
@@ -181,6 +182,13 @@ const DOOR_FRAME_TEXTURES = {
   [CONST.WALL_DOOR_STATES.CLOSED]: 'systems/xdz/assets/images/sliding_door_frame-closed.webp',
   [CONST.WALL_DOOR_STATES.LOCKED]: 'systems/xdz/assets/images/sliding_door_frame-locked.webp',
   [CONST.WALL_DOOR_STATES.OPEN]: 'systems/xdz/assets/images/sliding_door_frame-open.webp',
+};
+// Halo color for the AmbientLight dropped at each generated door's midpoint,
+// swapped per the Wall's `ds` alongside the leaf/frame textures above.
+const DOOR_LIGHT_COLORS = {
+  [CONST.WALL_DOOR_STATES.CLOSED]: '#3d87ff',
+  [CONST.WALL_DOOR_STATES.LOCKED]: '#ae0a0a',
+  [CONST.WALL_DOOR_STATES.OPEN]: '#00c227',
 };
 // Frame Tile height is fixed; width is derived from the asset's own native
 // pixel size (836x55) so it renders at its real aspect ratio instead of
@@ -207,8 +215,11 @@ function buildEdgeDoor(edge, dir, col, row, loc, rotation, style) {
   if (dStart > 0) walls.push({ c: [x1, y1, sx, sy] });
   walls.push(doorWall([sx, sy, ex, ey], doorId));
   if (dEnd < 1) walls.push({ c: [ex, ey, x2, y2] });
-  const tile = doorFrameTile((sx + ex) / 2, (sy + ey) / 2, dir, doorId);
-  return { walls, tile };
+  const mx = (sx + ex) / 2;
+  const my = (sy + ey) / 2;
+  const tile = doorFrameTile(mx, my, dir, doorId);
+  const light = doorLight(mx, my, doorId);
+  return { walls, tile, light };
 }
 
 /** Static frame Tile centered on a door gap. Frame art is drawn for a horizontal (N/S-edge) opening by default; E/W edges (vertical walls) get it rotated 90°. Sits above the location art (`sort: 1` vs the art's default 0). Starts on the CLOSED frame texture, matching doorWall's default `ds`; onUpdateWallDoorState re-textures it when the paired Wall's `ds` later changes. */
@@ -221,6 +232,36 @@ function doorFrameTile(x, y, dir, doorId) {
     rotation: dir === 'E' || dir === 'W' ? 90 : 0,
     sort: 1,
     texture: { src: DOOR_FRAME_TEXTURES[CONST.WALL_DOOR_STATES.CLOSED] },
+    flags: { xdz: { doorId } },
+  };
+}
+
+/**
+ * AmbientLight centered on a door gap, tagged with the same `doorId` as the
+ * Wall + frame Tile so onUpdateWallDoorState can find it back and re-color
+ * it per the Wall's `ds`. `walls: false` so the glow isn't clipped by the
+ * door's own Wall; `bright`/`dim` are in grid-distance units. Starts on the
+ * CLOSED color, matching doorWall's default `ds`. No animation.
+ */
+function doorLight(x, y, doorId) {
+  return {
+    x,
+    y,
+    rotation: 0,
+    walls: false,
+    vision: false,
+    config: {
+      bright: 1,
+      dim: 2,
+      angle: 360,
+      color: DOOR_LIGHT_COLORS[CONST.WALL_DOOR_STATES.CLOSED],
+      alpha: 0.85,
+      luminosity: 0.35,
+      attenuation: 1,
+      saturation: 0.6,
+      contrast: 0.15,
+      animation: { type: null, speed: 5, intensity: 5 },
+    },
     flags: { xdz: { doorId } },
   };
 }
@@ -610,8 +651,11 @@ function cutDoorAt(box, dir, f) {
   if (dStart > 0) walls.push({ c: [x1, y1, sx, sy] });
   walls.push(doorWall([sx, sy, ex, ey], doorId));
   if (dEnd < 1) walls.push({ c: [ex, ey, x2, y2] });
-  const tile = doorFrameTile((sx + ex) / 2, (sy + ey) / 2, dir, doorId);
-  return { walls, tile };
+  const mx = (sx + ex) / 2;
+  const my = (sy + ey) / 2;
+  const tile = doorFrameTile(mx, my, dir, doorId);
+  const light = doorLight(mx, my, doorId);
+  return { walls, tile, light };
 }
 
 /** Wall+frame-Tile docs for a door cut into `box`'s own `dir` edge at `loc`'s real door mark (see doorFraction) — built from the cell's own real box instead of a shared grid line, so the opening lands exactly where this piece's art actually draws it. */
@@ -709,7 +753,8 @@ function buildConnectorBox(aCell, bCell, dir, style) {
 /**
  * `updateWall` hook body: when a generated door's `ds` (open/closed/locked)
  * changes, re-texture its leaf (the Wall's own `animation.texture`) and its
- * static frame Tile to match — see DOOR_LEAF_TEXTURES/DOOR_FRAME_TEXTURES.
+ * static frame Tile, and re-color its paired AmbientLight, to match — see
+ * DOOR_LEAF_TEXTURES/DOOR_FRAME_TEXTURES/DOOR_LIGHT_COLORS.
  * No-ops for any wall this generator didn't build (no `doorId` flag) and
  * re-entrantly for the leaf-texture update this itself issues (that update's
  * `changes` never contains `ds`).
@@ -722,8 +767,8 @@ function buildConnectorBox(aCell, bCell, dir, style) {
  * instant snap-to-final-position instead of a slide, regardless of the
  * animation's `duration`. Delaying past the tween means the door is already
  * resting at that final position when the mesh gets rebuilt, so only the
- * texture pops — no position jump. Frame Tile isn't part of the DoorMesh
- * chain, so it re-textures immediately with no such constraint.
+ * texture pops — no position jump. Frame Tile and AmbientLight aren't part
+ * of the DoorMesh chain, so they update immediately with no such constraint.
  */
 export function onUpdateWallDoorState(wall, changes) {
   if (!('ds' in changes)) return;
@@ -733,10 +778,18 @@ export function onUpdateWallDoorState(wall, changes) {
   // Tile/Wall updates below (core's door-toggle permission carve-out covers
   // only the `ds`/`_id` fields, not `animation.texture` or the Tile write).
   if (!game.user.isGM) return;
-  const frameSrc = DOOR_FRAME_TEXTURES[wall.ds];
+  // Key off `changes.ds`, NOT `wall.ds`: the document isn't updated in place
+  // yet when this hook fires, so `wall.ds` is still the OLD state — reading it
+  // lags the frame Tile + light one toggle behind (the leaf only looked right
+  // because its setTimeout re-reads after the doc has settled).
+  const ds = changes.ds;
+  const frameSrc = DOOR_FRAME_TEXTURES[ds];
   const tile = wall.parent?.tiles.find((t) => t.getFlag('xdz', 'doorId') === doorId);
   if (frameSrc && tile && frameSrc !== tile.texture.src) tile.update({ 'texture.src': frameSrc });
-  const leafSrc = DOOR_LEAF_TEXTURES[wall.ds];
+  const lightColor = DOOR_LIGHT_COLORS[ds];
+  const light = wall.parent?.lights.find((l) => l.getFlag('xdz', 'doorId') === doorId);
+  if (lightColor && light && lightColor !== light.config.color?.toString()) light.update({ 'config.color': lightColor });
+  const leafSrc = DOOR_LEAF_TEXTURES[ds];
   if (leafSrc && leafSrc !== wall.animation?.texture) {
     setTimeout(() => wall.update({ 'animation.texture': leafSrc }), wall.animation?.duration ?? 750);
   }
@@ -1106,6 +1159,7 @@ export default class MapGenerator extends HandlebarsApplicationMixin(Application
     const cellByKey = new Map(cells.map((c) => [`${c.col},${c.row}`, c]));
     const areaWalls = { 1: [], 2: [], 3: [], 4: [] };
     const areaTiles = { 1: [], 2: [], 3: [], 4: [] };
+    const areaLights = { 1: [], 2: [], 3: [], 4: [] };
     const areaRegions = { 1: [], 2: [], 3: [], 4: [] };
 
     for (const cell of cells) {
@@ -1121,9 +1175,10 @@ export default class MapGenerator extends HandlebarsApplicationMixin(Application
         if (dir !== 'E' && dir !== 'S') continue; // dedup: the N/W half of each pair is handled from the neighbor's own E/S pass
 
         if (cell.area === neighbor.area) {
-          const { walls, tile } = buildEdgeDoor(edgeA, dir, cell.col - originA.originCol, cell.row - originA.originRow, cell.loc, cell.rotation, style);
+          const { walls, tile, light } = buildEdgeDoor(edgeA, dir, cell.col - originA.originCol, cell.row - originA.originRow, cell.loc, cell.rotation, style);
           areaWalls[cell.area].push(...walls);
           areaTiles[cell.area].push(tile);
+          areaLights[cell.area].push(light);
           continue;
         }
 
@@ -1134,15 +1189,17 @@ export default class MapGenerator extends HandlebarsApplicationMixin(Application
         const b = buildEdgeDoor(edgeB, oppDir, neighbor.col - originB.originCol, neighbor.row - originB.originRow, neighbor.loc, neighbor.rotation, style);
         areaWalls[cell.area].push(...a.walls);
         areaTiles[cell.area].push(a.tile);
+        areaLights[cell.area].push(a.light);
         areaWalls[neighbor.area].push(...b.walls);
         areaTiles[neighbor.area].push(b.tile);
+        areaLights[neighbor.area].push(b.light);
 
         const edgeId = `${cell.col},${cell.row}:${dir}`;
         areaRegions[cell.area].push({ edgeId, ...edgeA[dir].region(cell.col - originA.originCol, cell.row - originA.originRow) });
         areaRegions[neighbor.area].push({ edgeId, ...edgeB[oppDir].region(neighbor.col - originB.originCol, neighbor.row - originB.originRow) });
       }
     }
-    return { areaWalls, areaTiles, areaRegions };
+    return { areaWalls, areaTiles, areaLights, areaRegions };
   }
 
   /**
@@ -1317,6 +1374,7 @@ export default class MapGenerator extends HandlebarsApplicationMixin(Application
     const connectorEdgeKeys = new Set(connectorEdges.map((e) => `${e.aKey}:${e.bKey}`));
     const mainWalls = [];
     const mainDoorTiles = [];
+    const mainDoorLights = [];
     for (const cell of cells) {
       const key = `${cell.col},${cell.row}`;
       const box = boxes.get(key);
@@ -1332,15 +1390,17 @@ export default class MapGenerator extends HandlebarsApplicationMixin(Application
         const edgeKey = `${aKey}:${bKey}`;
         if (aKey !== key) continue; // built once, from the west/north cell's own pass
         if (doorEdgeKeys.has(edgeKey)) {
-          const { walls, tile } = buildCellDoor(box, canonDir, cell.loc, cell.rotation, style);
+          const { walls, tile, light } = buildCellDoor(box, canonDir, cell.loc, cell.rotation, style);
           mainWalls.push(...walls, ...excessWalls(box, boxes.get(bKey), canonDir));
           mainDoorTiles.push(tile);
+          mainDoorLights.push(light);
         } else if (looseEdgeKeys.has(edgeKey)) {
           const neighborCell = cellByKey.get(bKey);
           const near = buildCellDoor(box, canonDir, cell.loc, cell.rotation, style);
           const far = buildCellDoor(boxes.get(bKey), OPPOSITE_DIR[canonDir], neighborCell.loc, neighborCell.rotation, style);
           mainWalls.push(...near.walls, ...far.walls);
           mainDoorTiles.push(near.tile, far.tile);
+          mainDoorLights.push(near.light, far.light);
         } else if (connectorEdgeKeys.has(edgeKey)) {
           // Each junction (A<->connector, connector<->B) is flush by
           // construction (buildConnectorBox closes the gap exactly) — one
@@ -1363,6 +1423,7 @@ export default class MapGenerator extends HandlebarsApplicationMixin(Application
           const far = buildCellDoor(boxes.get(bKey), OPPOSITE_DIR[canonDir], neighborCell.loc, neighborCell.rotation, style);
           mainWalls.push(...near.walls, ...far.walls);
           mainDoorTiles.push(near.tile, far.tile);
+          mainDoorLights.push(near.light, far.light);
           // The connector's own two long (non-door) sides never touch A or
           // B's walls at all — they float between the rooms with nothing
           // sealing them, another real hole the audit found. Close them
@@ -1388,6 +1449,7 @@ export default class MapGenerator extends HandlebarsApplicationMixin(Application
     }
     await mainScene.createEmbeddedDocuments('Wall', mainWalls);
     if (mainDoorTiles.length) await mainScene.createEmbeddedDocuments('Tile', mainDoorTiles);
+    if (mainDoorLights.length) await mainScene.createEmbeddedDocuments('AmbientLight', mainDoorLights);
 
     if (!splitAreas) return mainScene;
 
@@ -1402,7 +1464,7 @@ export default class MapGenerator extends HandlebarsApplicationMixin(Application
       origin.localCells = origin.cells.map((c) => ({ ...c, col: c.col - origin.originCol, row: c.row - origin.originRow }));
       pitches[areaNum] = buildPitch(origin.localCells, origin.widthCells, origin.heightCells, style);
     }
-    const { areaWalls, areaTiles, areaRegions } = MapGenerator.#buildAreaDoors(cells, areas, style, pitches);
+    const { areaWalls, areaTiles, areaLights, areaRegions } = MapGenerator.#buildAreaDoors(cells, areas, style, pitches);
 
     // areaNum -> [{ edgeId, doc: Region }], for the cross-linking pass below.
     const regionsByArea = {};
@@ -1424,6 +1486,7 @@ export default class MapGenerator extends HandlebarsApplicationMixin(Application
       await scene.createEmbeddedDocuments('Tile', MapGenerator.#buildTiles(origin.localCells, pitch.colX, pitch.rowY, style));
       if (areaTiles[areaNum].length) await scene.createEmbeddedDocuments('Tile', areaTiles[areaNum]);
       if (areaWalls[areaNum].length) await scene.createEmbeddedDocuments('Wall', areaWalls[areaNum]);
+      if (areaLights[areaNum].length) await scene.createEmbeddedDocuments('AmbientLight', areaLights[areaNum]);
 
       regionsByArea[areaNum] = [];
       if (areaRegions[areaNum].length) {
