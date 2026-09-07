@@ -1,4 +1,4 @@
-import { rollLocationPoint, applyGmSecrecy, createRolledMessage } from './location-roll.mjs';
+import { rollLocationPoint, applyGmSecrecy, createRolledMessage, pickCanvasPoint } from './location-roll.mjs';
 
 const XENO_UUID = 'Compendium.xdz.npcs.Actor.oKmxj2SQr4elMOb6'; // Xeno (drone)
 const BREEDER_UUID = 'Compendium.xdz.npcs.Actor.jR4cSGznMxeiLvfz'; // Queen
@@ -49,16 +49,6 @@ function spiralOffsets(count, spacing) {
     ring++;
   }
   return offsets;
-}
-
-/** Centroid of current COMMANDO tokens, for escalations that spawn "at the COMMANDOS' LOCATION" with no LOCATION ROLL (KB: `locationRolls: 0`). */
-function commandoPoint() {
-  const tokens = canvas.scene.tokens.filter((t) => ['commando', 'character'].includes(t.actor?.type));
-  if (!tokens.length) return null;
-  const size = canvas.grid.size;
-  const x = tokens.reduce((sum, t) => sum + t.x + (t.width * size) / 2, 0) / tokens.length;
-  const y = tokens.reduce((sum, t) => sum + t.y + (t.height * size) / 2, 0) / tokens.length;
-  return { x, y };
 }
 
 /**
@@ -277,12 +267,14 @@ export async function spawnWicked() {
 /**
  * ESCALATION 15 "Swarm!": 1D12 XENOS arrive immediately at the COMMANDOS'
  * LOCATION — no LOCATION ROLL (KB: `locationRolls: 0`), forced SEEK/ambush.
+ * The commandos can be split across the map, so the GM clicks the spot the
+ * swarm erupts rather than the macro guessing a point.
  */
 export async function spawnSwarm() {
   if (!canvas.scene) return ui.notifications.warn(game.i18n.localize('XDZ.Notifications.NoActiveScene'));
 
-  const point = commandoPoint();
-  if (!point) return ui.notifications.warn(game.i18n.localize('XDZ.Notifications.NoCommandoTokens'));
+  const point = await pickCanvasPoint({ hint: game.i18n.localize('XDZ.Notifications.PickSwarmPoint') });
+  if (!point) return; // Esc / right-click cancelled
 
   const countRoll = await new Roll('1d12').evaluate();
   const actor = await worldActor(XENO_UUID);
@@ -290,9 +282,14 @@ export async function spawnSwarm() {
 
   const tokenData = await buildTokenGroup(actor, countRoll.total, point, { forceSeek: true });
   await canvas.scene.createEmbeddedDocuments('Token', tokenData);
+
+  const content = await foundry.applications.handlebars.renderTemplate('systems/xdz/templates/chat/swarm-card.hbs', {
+    theme: game.settings.get('xdz', 'sheetTheme'),
+    count: countRoll.total,
+  });
   await createRolledMessage(applyGmSecrecy({
     speaker: ChatMessage.getSpeaker(),
-    content: `<p>${game.i18n.format('XDZ.Escalation.SwarmErupts', { count: countRoll.total })}</p>`,
+    content,
     rolls: [countRoll],
   }));
 }

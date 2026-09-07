@@ -275,6 +275,84 @@
   }
 }
 
+// SWARM card (ESCALATION 15) — two columns: a scanline-tinted xeno portrait
+// on the left, the erupt line with a big digital headcount on the right.
+.xdz-chatcard-swarm-body {
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.xdz-chatcard-swarm-figure {
+  position: relative;
+  margin: 0;
+  height: calc(4rem - 15px);
+  //border: 1px solid rgba($xdz-crt-green, 0.4);
+  border-radius: 2px;
+  overflow: hidden;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) brightness(0.85) sepia(1) hue-rotate(70deg) saturate(4);
+    mix-blend-mode: screen;
+  }
+
+  // Faint phosphor wash (themed) under the scanlines.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: rgba($xdz-crt-green, 0.14);
+    mix-blend-mode: screen;
+  }
+
+  // Horizontal CRT scanlines over the portrait.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(black, 0.5) 0,
+      rgba(black, 0.5) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    mix-blend-mode: multiply;
+  }
+}
+
+.xdz-chatcard-swarm-text {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.xdz-chatcard-swarm-count {
+  flex: 0 0 auto;
+  font-family: $xdz-font-digital;
+  font-size: 2.0rem;
+  line-height: 1;
+  color: $xdz-crt-green;
+  text-shadow: 0 0 6px rgba($xdz-crt-green, 0.9), 0 0 16px rgba($xdz-crt-green, 0.5);
+}
+
+.xdz-chatcard-swarm-msg {
+  @extend %xdz-display-text;
+  flex: 1;
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+  color: rgba($xdz-crt-green, 0.85);
+}
+
 .xdz-chatcard-status {
   @extend %xdz-display-text;
   text-align: center;
@@ -465,6 +543,12 @@ $xdz-chatcard-themes: (
     .xdz-chatcard-spawn-die { color: $c; text-shadow: 0 0 4px rgba($c, 0.7); }
     .xdz-chatcard-spawn-label { color: rgba($c, 0.75); }
 
+    .xdz-chatcard-swarm-figure { border-color: rgba($c, 0.4); }
+    .xdz-chatcard-swarm-figure::before { background: rgba($c, 0.14); }
+    .xdz-chatcard-swarm-figure img { filter: grayscale(1) brightness(0.85) sepia(1) hue-rotate(#{$h}) saturate(4); }
+    .xdz-chatcard-swarm-count { color: $c; text-shadow: 0 0 6px rgba($c, 0.9), 0 0 16px rgba($c, 0.5); }
+    .xdz-chatcard-swarm-msg { color: rgba($c, 0.85); }
+
     .xdz-chatcard-table-summary { color: rgba($c, 0.65); border-bottom-color: rgba($c, 0.35); }
     .xdz-chatcard-table-result + .xdz-chatcard-table-result { border-top-color: rgba($c, 0.35); }
     .xdz-chatcard-table-icon { filter: grayscale(1) brightness(0.9) sepia(1) hue-rotate(#{$h}) saturate(4); }
@@ -496,6 +580,7 @@ $xdz-chatcard-themes: (
 // White theme's icons/avatars stay neutral grey — the sepia/hue-rotate/
 // saturate pipeline above only makes sense for tinting toward a hue.
 .xdz-chatcard[data-theme="white"] .xdz-chatcard-icon,
+.xdz-chatcard[data-theme="white"] .xdz-chatcard-swarm-figure img,
 .chat-message:has(.xdz-chatcard[data-theme="white"]) .avatar img {
   filter: grayscale(1) brightness(1.1);
 }

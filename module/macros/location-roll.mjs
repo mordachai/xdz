@@ -121,3 +121,46 @@ export async function rollLocation() {
 
   await createRolledMessage(applyGmSecrecy({ speaker: ChatMessage.getSpeaker(), content, rolls: [roll] }));
 }
+
+/**
+ * One-shot "click a spot on the canvas" prompt. Resolves to scene-space
+ * `{ x, y }` on the next canvas pointerdown, or `null` if the user presses
+ * Esc / right-clicks. Listens on the DOM canvas (not a PIXI display object)
+ * and converts via `stage.toLocal`, so it works even when the click lands
+ * on a token or other interactive object that would swallow a stage event.
+ */
+export function pickCanvasPoint({ hint } = {}) {
+  return new Promise((resolve) => {
+    if (!canvas?.ready) return resolve(null);
+    const view = canvas.app.view;
+    const notify = ui.notifications.info(hint ?? game.i18n.localize('XDZ.Notifications.PickCanvasPoint'), { permanent: true });
+    const prevCursor = view.style.cursor;
+    view.style.cursor = 'crosshair';
+
+    const cleanup = () => {
+      view.removeEventListener('pointerdown', onDown, true);
+      window.removeEventListener('keydown', onKey, true);
+      view.style.cursor = prevCursor;
+      ui.notifications.remove?.(notify);
+    };
+    const onDown = (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      cleanup();
+      if (event.button !== 0) return resolve(null); // right/middle click cancels
+      const rect = view.getBoundingClientRect();
+      const local = canvas.stage.toLocal(new PIXI.Point(event.clientX - rect.left, event.clientY - rect.top));
+      resolve({ x: local.x, y: local.y });
+    };
+    const onKey = (event) => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      event.stopPropagation();
+      cleanup();
+      resolve(null);
+    };
+
+    view.addEventListener('pointerdown', onDown, true);
+    window.addEventListener('keydown', onKey, true);
+  });
+}

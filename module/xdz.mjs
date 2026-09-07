@@ -267,6 +267,7 @@ Hooks.once('init', function () {
     'systems/xdz/templates/chat/check-card.hbs',
     'systems/xdz/templates/chat/escalation-card.hbs',
     'systems/xdz/templates/chat/spawn-card.hbs',
+    'systems/xdz/templates/chat/swarm-card.hbs',
     'systems/xdz/templates/chat/location-card.hbs',
     'systems/xdz/templates/chat/table-card.hbs',
     'systems/xdz/templates/chat/assets-card.hbs',

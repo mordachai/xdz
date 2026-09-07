@@ -51,7 +51,7 @@
 }
 
 .xdz-item-picker-tab, .xdz-hud-label,
-.xdz-hud-label-input, .chat-message:has(.xdz-chatcard) .message-sender, .xdz-chatcard-table-name, .xdz-chatcard-status, .xdz-chatcard-divider-title, .xdz-chatcard-tag, .xdz-chatcard-title, .xdz-item-name, .xdz-chunk-title-link, .xdz-chunk-add, .xdz-chunk-edit-toggle, .xdz-briefing-num, .xdz-briefing-title, .xdz-mode-toggle, .xdz-commando-compact .xdz-armor-label, .xdz-commando-compact .xdz-ecg-flag, .xdz-weapon-name, .xdz-loadout-title, .xdz-status-flag, .xdz-block-title, .xdz-btn, .xdz-field-label {
+.xdz-hud-label-input, .chat-message:has(.xdz-chatcard) .message-sender, .xdz-chatcard-table-name, .xdz-chatcard-status, .xdz-chatcard-swarm-msg, .xdz-chatcard-divider-title, .xdz-chatcard-tag, .xdz-chatcard-title, .xdz-item-name, .xdz-chunk-title-link, .xdz-chunk-add, .xdz-chunk-edit-toggle, .xdz-briefing-num, .xdz-briefing-title, .xdz-mode-toggle, .xdz-commando-compact .xdz-armor-label, .xdz-commando-compact .xdz-ecg-flag, .xdz-weapon-name, .xdz-loadout-title, .xdz-status-flag, .xdz-block-title, .xdz-btn, .xdz-field-label {
   font-family: "XDZ Audiowide", "Arial Narrow", "Oswald", "Segoe UI Semibold", sans-serif;
   text-transform: uppercase;
 }
@@ -3877,6 +3877,69 @@
   text-decoration: underline dotted;
 }
 
+.xdz-chatcard-swarm-body {
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.xdz-chatcard-swarm-figure {
+  position: relative;
+  margin: 0;
+  height: calc(4rem - 15px);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.xdz-chatcard-swarm-figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) brightness(0.85) sepia(1) hue-rotate(70deg) saturate(4);
+  mix-blend-mode: screen;
+}
+.xdz-chatcard-swarm-figure::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: rgba(77, 255, 138, 0.14);
+  mix-blend-mode: screen;
+}
+.xdz-chatcard-swarm-figure::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0, rgba(0, 0, 0, 0.5) 1px, transparent 1px, transparent 3px);
+  mix-blend-mode: multiply;
+}
+
+.xdz-chatcard-swarm-text {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.xdz-chatcard-swarm-count {
+  flex: 0 0 auto;
+  font-family: "XDZ DSEG7", "Consolas", monospace;
+  font-size: 2rem;
+  line-height: 1;
+  color: #4dff8a;
+  text-shadow: 0 0 6px rgba(77, 255, 138, 0.9), 0 0 16px rgba(77, 255, 138, 0.5);
+}
+
+.xdz-chatcard-swarm-msg {
+  flex: 1;
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+  color: rgba(77, 255, 138, 0.85);
+}
+
 .xdz-chatcard-status {
   text-align: center;
   font-weight: 800;
@@ -4080,6 +4143,22 @@
 .xdz-chatcard[data-theme=blue] .xdz-chatcard-spawn-label {
   color: rgba(77, 195, 255, 0.75);
 }
+.xdz-chatcard[data-theme=blue] .xdz-chatcard-swarm-figure {
+  border-color: rgba(77, 195, 255, 0.4);
+}
+.xdz-chatcard[data-theme=blue] .xdz-chatcard-swarm-figure::before {
+  background: rgba(77, 195, 255, 0.14);
+}
+.xdz-chatcard[data-theme=blue] .xdz-chatcard-swarm-figure img {
+  filter: grayscale(1) brightness(0.85) sepia(1) hue-rotate(190deg) saturate(4);
+}
+.xdz-chatcard[data-theme=blue] .xdz-chatcard-swarm-count {
+  color: #4dc3ff;
+  text-shadow: 0 0 6px rgba(77, 195, 255, 0.9), 0 0 16px rgba(77, 195, 255, 0.5);
+}
+.xdz-chatcard[data-theme=blue] .xdz-chatcard-swarm-msg {
+  color: rgba(77, 195, 255, 0.85);
+}
 .xdz-chatcard[data-theme=blue] .xdz-chatcard-table-summary {
   color: rgba(77, 195, 255, 0.65);
   border-bottom-color: rgba(77, 195, 255, 0.35);
@@ -4180,6 +4259,22 @@
 }
 .xdz-chatcard[data-theme=orange] .xdz-chatcard-spawn-label {
   color: rgba(255, 166, 77, 0.75);
+}
+.xdz-chatcard[data-theme=orange] .xdz-chatcard-swarm-figure {
+  border-color: rgba(255, 166, 77, 0.4);
+}
+.xdz-chatcard[data-theme=orange] .xdz-chatcard-swarm-figure::before {
+  background: rgba(255, 166, 77, 0.14);
+}
+.xdz-chatcard[data-theme=orange] .xdz-chatcard-swarm-figure img {
+  filter: grayscale(1) brightness(0.85) sepia(1) hue-rotate(0deg) saturate(4);
+}
+.xdz-chatcard[data-theme=orange] .xdz-chatcard-swarm-count {
+  color: #ffa64d;
+  text-shadow: 0 0 6px rgba(255, 166, 77, 0.9), 0 0 16px rgba(255, 166, 77, 0.5);
+}
+.xdz-chatcard[data-theme=orange] .xdz-chatcard-swarm-msg {
+  color: rgba(255, 166, 77, 0.85);
 }
 .xdz-chatcard[data-theme=orange] .xdz-chatcard-table-summary {
   color: rgba(255, 166, 77, 0.65);
@@ -4282,6 +4377,22 @@
 .xdz-chatcard[data-theme=white] .xdz-chatcard-spawn-label {
   color: rgba(242, 245, 242, 0.75);
 }
+.xdz-chatcard[data-theme=white] .xdz-chatcard-swarm-figure {
+  border-color: rgba(242, 245, 242, 0.4);
+}
+.xdz-chatcard[data-theme=white] .xdz-chatcard-swarm-figure::before {
+  background: rgba(242, 245, 242, 0.14);
+}
+.xdz-chatcard[data-theme=white] .xdz-chatcard-swarm-figure img {
+  filter: grayscale(1) brightness(0.85) sepia(1) hue-rotate(0deg) saturate(4);
+}
+.xdz-chatcard[data-theme=white] .xdz-chatcard-swarm-count {
+  color: #f2f5f2;
+  text-shadow: 0 0 6px rgba(242, 245, 242, 0.9), 0 0 16px rgba(242, 245, 242, 0.5);
+}
+.xdz-chatcard[data-theme=white] .xdz-chatcard-swarm-msg {
+  color: rgba(242, 245, 242, 0.85);
+}
 .xdz-chatcard[data-theme=white] .xdz-chatcard-table-summary {
   color: rgba(242, 245, 242, 0.65);
   border-bottom-color: rgba(242, 245, 242, 0.35);
@@ -4322,6 +4433,7 @@
 }
 
 .xdz-chatcard[data-theme=white] .xdz-chatcard-icon,
+.xdz-chatcard[data-theme=white] .xdz-chatcard-swarm-figure img,
 .chat-message:has(.xdz-chatcard[data-theme=white]) .avatar img {
   filter: grayscale(1) brightness(1.1);
 }

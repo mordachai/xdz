@@ -291,11 +291,12 @@
     "Notifications": {
       "NoTileForArea": "Nenhum tile para a Área {area} Localização {location}.",
       "NoActiveScene": "Nenhuma cena ativa.",
-      "NoCommandoTokens": "Nenhum token de COMANDO na cena.",
       "CouldNotLoadActor": "Não foi possível carregar o ator {uuid}.",
       "CouldNotLoadTable": "Não foi possível carregar a tabela {uuid}.",
       "NoLocationTiles": "Nenhum tile de LOCALIZAÇÃO nesta cena.",
-      "TargetNotPC": "Nenhum token alvejado/selecionado é um COMANDO/PERSONAGEM."
+      "TargetNotPC": "Nenhum token alvejado/selecionado é um COMANDO/PERSONAGEM.",
+      "PickCanvasPoint": "Clique em um ponto no mapa (Esc para cancelar).",
+      "PickSwarmPoint": "Clique onde o enxame irrompe (Esc para cancelar)."
     },
 
     "Locations": {
@@ -543,6 +544,9 @@
       "SpawnTitle": "SURGIMENTO DE XENO",
       "SpawnTag": "SURGIU",
       "AmbushTag": "EMBOSCADA",
+      "SwarmTitle": "ESCALADA 15",
+      "SwarmTag": "ENXAME",
+      "SwarmText": "XENOS irrompem na posição dos COMANDOS!",
       "LocationTitle": "ROLAGEM DE LOCALIZAÇÃO",
       "LocationTag": "LOCALIZAÇÃO",
       "AssetsTitle": "RECURSOS",

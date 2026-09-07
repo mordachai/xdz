@@ -73,7 +73,7 @@ you can bind any of it to a hotbar macro, a key, or another module.
 | `spawnBreeder()` | Spawn a Breeder at a rolled LOCATION. |
 | `spawnRogueCommandos()` | Spawn the rogue-commando group. |
 | `spawnWicked()` | Spawn the "Something Wicked" enemy. |
-| `spawnSwarm()` | Erupt a Drone swarm at the COMMANDOS' location. |
+| `spawnSwarm()` | Erupt a 1D12 Drone swarm — GM clicks the spot on the map (Esc cancels). |
 | `lockDoors()` | Security Lockdown — 2D4 random doors on the scene start locked. |
 | `areaLegends.draw()` / `.clear()` / `.toggle()` | Show / hide the four-area overlay on the current scene. |
 | `xenoAttack({ ignoresArmor })` | Post a xeno Attack card against every targeted (or selected) PC. `ignoresArmor: true` bypasses armor soak. |

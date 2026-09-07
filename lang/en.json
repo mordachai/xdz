@@ -296,11 +296,12 @@
     "Notifications": {
       "NoTileForArea": "No tile for Area {area} Location {location}.",
       "NoActiveScene": "No active scene.",
-      "NoCommandoTokens": "No COMMANDO tokens on the scene.",
       "CouldNotLoadActor": "Could not load actor {uuid}.",
       "CouldNotLoadTable": "Could not load table {uuid}.",
       "NoLocationTiles": "No LOCATION tiles on this scene.",
-      "TargetNotPC": "No targeted/selected token is a COMMANDO/CHARACTER."
+      "TargetNotPC": "No targeted/selected token is a COMMANDO/CHARACTER.",
+      "PickCanvasPoint": "Click a point on the map (Esc to cancel).",
+      "PickSwarmPoint": "Click where the swarm erupts (Esc to cancel)."
     },
 
     "Locations": {
@@ -548,6 +549,9 @@
       "SpawnTitle": "XENO SPAWN",
       "SpawnTag": "SPAWN",
       "AmbushTag": "AMBUSH",
+      "SwarmTitle": "ESCALATION 15",
+      "SwarmTag": "SWARM",
+      "SwarmText": "XENOS erupt at the COMMANDOS' position!",
       "LocationTitle": "LOCATION ROLL",
       "LocationTag": "LOCATION",
       "AssetsTitle": "ASSETS",
