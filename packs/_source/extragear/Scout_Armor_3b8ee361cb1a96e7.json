@@ -6,7 +6,10 @@
   "system": {
     "quantity": 1,
     "isArmor": true,
-    "armor": { "max": 2, "value": 2 },
+    "armor": {
+      "max": 2,
+      "value": 2
+    },
     "description": "+2 Armor. Lighter plating favored by assault-type Commandos."
   },
   "effects": [],

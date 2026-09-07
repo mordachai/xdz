@@ -1,0 +1,172 @@
+// The "Mission Objectives" picker dialog (module/apps/mission-objectives.mjs).
+// Same CRT-terminal language as the combat carousel / chat cards / the
+// green-screen journal page this dialog writes — one accent pair driven by
+// the Sheet Theme setting (xdz.sheetTheme: green/blue/orange/white).
+
+// No Foundry `sheet` class here, so `.window-content` keeps its own fill —
+// paint it the CRT housing color so the panel sits flush inside the window.
+// Shared by the Escalations picker (module/apps/escalations.mjs), which
+// reuses `.xdz-mission-objectives` for everything below.
+.application.xdz-mission-objectives-app .window-content,
+.application.xdz-escalations-app .window-content {
+  background: $xdz-crt-bg;
+  padding: 0.5rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: $xdz-crt-green-dim transparent;
+
+  &::-webkit-scrollbar { width: 6px; }
+  &::-webkit-scrollbar-thumb { background: $xdz-crt-green-dim; border-radius: 3px; }
+  &::-webkit-scrollbar-track { background: transparent; }
+}
+
+.xdz-mission-objectives {
+  --xdz-accent: #{$xdz-crt-green};
+  --xdz-accent-dim: #{$xdz-crt-green-dim};
+
+  &[data-theme="blue"] { --xdz-accent: #{$xdz-crt-blue}; --xdz-accent-dim: #{$xdz-crt-blue-dim}; }
+  &[data-theme="orange"] { --xdz-accent: #{$xdz-crt-orange}; --xdz-accent-dim: #{$xdz-crt-orange-dim}; }
+  &[data-theme="white"] { --xdz-accent: #{$xdz-crt-white}; --xdz-accent-dim: #{$xdz-crt-white-dim}; }
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 0.9rem 1rem 1rem;
+  font-family: $xdz-font-mono;
+  font-size: 1rem;
+  color: var(--xdz-accent);
+  background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--xdz-accent) 15%, #{$xdz-crt-bg}) 0%, #{$xdz-crt-bg} 70%);
+  border: 1px solid var(--xdz-accent-dim);
+  border-radius: $xdz-radius;
+  box-shadow: 0 0 8px color-mix(in srgb, var(--xdz-accent) 25%, transparent), inset 0 0 24px rgba(0, 0, 0, 0.6);
+
+  input[type="checkbox"],
+  input[type="radio"] { accent-color: var(--xdz-accent); cursor: pointer; }
+
+  .xdz-mo-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 1rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px dashed color-mix(in srgb, var(--xdz-accent) 45%, transparent);
+  }
+
+  .xdz-mo-label {
+    font-family: $xdz-font-display;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.8rem;
+    color: color-mix(in srgb, var(--xdz-accent) 80%, transparent);
+  }
+
+  .xdz-mo-type {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+  }
+
+  .xdz-mo-count {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    margin-left: auto;
+  }
+
+  .xdz-mo-count-value {
+    font-family: $xdz-font-digital;
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+    color: var(--xdz-accent);
+    text-shadow: 0 0 5px color-mix(in srgb, var(--xdz-accent) 90%, transparent);
+  }
+
+  .xdz-mo-actions {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .xdz-mo-btn {
+    flex: 1;
+    font-family: $xdz-font-display;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.85rem;
+    padding: 0.5rem 0.75rem;
+    color: var(--xdz-accent);
+    background: color-mix(in srgb, var(--xdz-accent) 8%, #{$xdz-crt-bg-panel});
+    border: 1px solid var(--xdz-accent-dim);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.1s ease, border-color 0.1s ease;
+
+    &:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--xdz-accent) 18%, transparent);
+      border-color: var(--xdz-accent);
+      text-shadow: 0 0 6px color-mix(in srgb, var(--xdz-accent) 70%, transparent);
+    }
+
+    &:disabled { opacity: 0.35; cursor: not-allowed; }
+  }
+
+  // "Pick Selected" is the primary action — brighter fill, solid border.
+  .xdz-mo-btn-primary {
+    background: color-mix(in srgb, var(--xdz-accent) 22%, #{$xdz-crt-bg});
+    border-color: var(--xdz-accent);
+  }
+
+  .xdz-mo-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 30rem;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--xdz-accent-dim) transparent;
+
+    &::-webkit-scrollbar { width: 6px; }
+    &::-webkit-scrollbar-thumb { background: var(--xdz-accent-dim); border-radius: 3px; }
+    &::-webkit-scrollbar-track { background: transparent; }
+  }
+
+  .xdz-mo-item {
+    border-bottom: 1px solid color-mix(in srgb, var(--xdz-accent) 22%, transparent);
+
+    &:last-child { border-bottom: none; }
+
+    label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.55rem 0.3rem;
+      cursor: pointer;
+    }
+
+    input { margin-top: 0.25rem; }
+
+    &:hover label { background: color-mix(in srgb, var(--xdz-accent) 10%, transparent); }
+  }
+
+  .xdz-mo-num {
+    flex: 0 0 1.6rem;
+    text-align: right;
+    font-family: $xdz-font-digital;
+    font-size: 1rem;
+    color: color-mix(in srgb, var(--xdz-accent) 60%, transparent);
+  }
+
+  .xdz-mo-text {
+    flex: 1;
+    line-height: 1.4;
+    font-size: 1.05rem;
+    color: color-mix(in srgb, var(--xdz-accent) 88%, transparent);
+
+    strong {
+      color: var(--xdz-accent);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      text-shadow: 0 0 4px color-mix(in srgb, var(--xdz-accent) 55%, transparent);
+    }
+  }
+}

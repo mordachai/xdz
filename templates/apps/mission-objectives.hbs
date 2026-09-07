@@ -1,0 +1,39 @@
+<div class="xdz xdz-mission-objectives" data-theme="{{theme}}" data-application-part="body">
+
+  <header class="xdz-mo-header">
+    <label class="xdz-mo-type">
+      <input type="checkbox" name="type" value="colony" checked>
+      <span class="xdz-mo-label">{{localize "XDZ.MissionGenerator.ColonyObjectives"}}</span>
+    </label>
+    <label class="xdz-mo-type">
+      <input type="checkbox" name="type" value="ship">
+      <span class="xdz-mo-label">{{localize "XDZ.MissionGenerator.ShipObjectives"}}</span>
+    </label>
+    <span class="xdz-mo-count">
+      <span class="xdz-mo-label">{{localize "XDZ.MissionGenerator.Count"}}</span>
+      <span class="xdz-mo-count-value">0/{{target}}</span>
+    </span>
+  </header>
+
+  <div class="xdz-mo-actions">
+    <button type="button" class="xdz-mo-btn xdz-mo-btn-primary" data-action="pickSelected">
+      <i class="fa-solid fa-check"></i> {{localize "XDZ.MissionGenerator.PickSelected"}}
+    </button>
+    <button type="button" class="xdz-mo-btn" data-action="pickRandom">
+      <i class="fa-solid fa-dice"></i> {{localize "XDZ.MissionGenerator.PickRandom"}}
+    </button>
+  </div>
+
+  <ol class="xdz-mo-list">
+    {{#each objectives}}
+    <li class="xdz-mo-item">
+      <label>
+        <input type="checkbox" name="obj" value="{{this.id}}">
+        <span class="xdz-mo-num">{{this.num}}</span>
+        <span class="xdz-mo-text"><strong>{{this.label}}:</strong> {{this.preview}}</span>
+      </label>
+    </li>
+    {{/each}}
+  </ol>
+
+</div>

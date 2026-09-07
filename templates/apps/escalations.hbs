@@ -1,0 +1,24 @@
+<div class="xdz xdz-mission-objectives xdz-escalations" data-theme="{{theme}}" data-application-part="body">
+
+  <div class="xdz-mo-actions">
+    <button type="button" class="xdz-mo-btn xdz-mo-btn-primary" data-action="rollSelected" disabled>
+      <i class="fa-solid fa-check"></i> {{localize "XDZ.EscalationGenerator.PickSelected"}}
+    </button>
+    <button type="button" class="xdz-mo-btn" data-action="rollRandom">
+      <i class="fa-solid fa-dice"></i> {{localize "XDZ.EscalationGenerator.PickRandom"}}
+    </button>
+  </div>
+
+  <ol class="xdz-mo-list">
+    {{#each escalations}}
+    <li class="xdz-mo-item">
+      <label>
+        <input type="radio" name="esc" value="{{this.id}}">
+        <span class="xdz-mo-num">{{this.num}}</span>
+        <span class="xdz-mo-text"><strong>{{this.label}}:</strong> {{this.preview}}</span>
+      </label>
+    </li>
+    {{/each}}
+  </ol>
+
+</div>

@@ -253,7 +253,18 @@
       "EvacDesc": "Alcançar",
       "MissionBriefing": "BRIEFING DA MISSÃO",
       "Mission": "MISSÃO",
-      "JournalName": "Objetivos da Missão"
+      "JournalName": "Objetivos da Missão",
+      "Title": "Objetivos da Missão",
+      "PickSelected": "Usar Selecionados",
+      "PickRandom": "Sortear",
+      "Count": "Contagem de Objetivos:",
+      "Extended": "(estendida)"
+    },
+
+    "EscalationGenerator": {
+      "Title": "Escaladas",
+      "PickSelected": "Usar Selecionada",
+      "PickRandom": "Sortear"
     },
 
     "Escalation": {

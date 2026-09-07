@@ -5349,4 +5349,181 @@
   display: none;
 }
 
-/*# sourceMappingURL=xdz.css.map */
+.application.xdz-mission-objectives-app .window-content,
+.application.xdz-escalations-app .window-content {
+  background: #030d08;
+  padding: 0.5rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #1f8a4c transparent;
+}
+.application.xdz-mission-objectives-app .window-content::-webkit-scrollbar,
+.application.xdz-escalations-app .window-content::-webkit-scrollbar {
+  width: 6px;
+}
+.application.xdz-mission-objectives-app .window-content::-webkit-scrollbar-thumb,
+.application.xdz-escalations-app .window-content::-webkit-scrollbar-thumb {
+  background: #1f8a4c;
+  border-radius: 3px;
+}
+.application.xdz-mission-objectives-app .window-content::-webkit-scrollbar-track,
+.application.xdz-escalations-app .window-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.xdz-mission-objectives {
+  --xdz-accent: #4dff8a;
+  --xdz-accent-dim: #1f8a4c;
+}
+.xdz-mission-objectives[data-theme=blue] {
+  --xdz-accent: #4dc3ff;
+  --xdz-accent-dim: #1f6f8a;
+}
+.xdz-mission-objectives[data-theme=orange] {
+  --xdz-accent: #ffa64d;
+  --xdz-accent-dim: #8a551f;
+}
+.xdz-mission-objectives[data-theme=white] {
+  --xdz-accent: #f2f5f2;
+  --xdz-accent-dim: #8a938a;
+}
+.xdz-mission-objectives {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 0.9rem 1rem 1rem;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 1rem;
+  color: var(--xdz-accent);
+  background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--xdz-accent) 15%, #030d08) 0%, #030d08 70%);
+  border: 1px solid var(--xdz-accent-dim);
+  border-radius: 4px;
+  box-shadow: 0 0 8px color-mix(in srgb, var(--xdz-accent) 25%, transparent), inset 0 0 24px rgba(0, 0, 0, 0.6);
+}
+.xdz-mission-objectives input[type=checkbox],
+.xdz-mission-objectives input[type=radio] {
+  accent-color: var(--xdz-accent);
+  cursor: pointer;
+}
+.xdz-mission-objectives .xdz-mo-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px dashed color-mix(in srgb, var(--xdz-accent) 45%, transparent);
+}
+.xdz-mission-objectives .xdz-mo-label {
+  font-family: "XDZ Audiowide", "Arial Narrow", "Oswald", "Segoe UI Semibold", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.8rem;
+  color: color-mix(in srgb, var(--xdz-accent) 80%, transparent);
+}
+.xdz-mission-objectives .xdz-mo-type {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+}
+.xdz-mission-objectives .xdz-mo-count {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin-left: auto;
+}
+.xdz-mission-objectives .xdz-mo-count-value {
+  font-family: "XDZ DSEG7", "Consolas", monospace;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  color: var(--xdz-accent);
+  text-shadow: 0 0 5px color-mix(in srgb, var(--xdz-accent) 90%, transparent);
+}
+.xdz-mission-objectives .xdz-mo-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+.xdz-mission-objectives .xdz-mo-btn {
+  flex: 1;
+  font-family: "XDZ Audiowide", "Arial Narrow", "Oswald", "Segoe UI Semibold", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.85rem;
+  padding: 0.5rem 0.75rem;
+  color: var(--xdz-accent);
+  background: color-mix(in srgb, var(--xdz-accent) 8%, #071f13);
+  border: 1px solid var(--xdz-accent-dim);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background 0.1s ease, border-color 0.1s ease;
+}
+.xdz-mission-objectives .xdz-mo-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--xdz-accent) 18%, transparent);
+  border-color: var(--xdz-accent);
+  text-shadow: 0 0 6px color-mix(in srgb, var(--xdz-accent) 70%, transparent);
+}
+.xdz-mission-objectives .xdz-mo-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.xdz-mission-objectives .xdz-mo-btn-primary {
+  background: color-mix(in srgb, var(--xdz-accent) 22%, #030d08);
+  border-color: var(--xdz-accent);
+}
+.xdz-mission-objectives .xdz-mo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 30rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--xdz-accent-dim) transparent;
+}
+.xdz-mission-objectives .xdz-mo-list::-webkit-scrollbar {
+  width: 6px;
+}
+.xdz-mission-objectives .xdz-mo-list::-webkit-scrollbar-thumb {
+  background: var(--xdz-accent-dim);
+  border-radius: 3px;
+}
+.xdz-mission-objectives .xdz-mo-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+.xdz-mission-objectives .xdz-mo-item {
+  border-bottom: 1px solid color-mix(in srgb, var(--xdz-accent) 22%, transparent);
+}
+.xdz-mission-objectives .xdz-mo-item:last-child {
+  border-bottom: none;
+}
+.xdz-mission-objectives .xdz-mo-item label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.55rem 0.3rem;
+  cursor: pointer;
+}
+.xdz-mission-objectives .xdz-mo-item input {
+  margin-top: 0.25rem;
+}
+.xdz-mission-objectives .xdz-mo-item:hover label {
+  background: color-mix(in srgb, var(--xdz-accent) 10%, transparent);
+}
+.xdz-mission-objectives .xdz-mo-num {
+  flex: 0 0 1.6rem;
+  text-align: right;
+  font-family: "XDZ DSEG7", "Consolas", monospace;
+  font-size: 1rem;
+  color: color-mix(in srgb, var(--xdz-accent) 60%, transparent);
+}
+.xdz-mission-objectives .xdz-mo-text {
+  flex: 1;
+  line-height: 1.4;
+  font-size: 1.05rem;
+  color: color-mix(in srgb, var(--xdz-accent) 88%, transparent);
+}
+.xdz-mission-objectives .xdz-mo-text strong {
+  color: var(--xdz-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  text-shadow: 0 0 4px color-mix(in srgb, var(--xdz-accent) 55%, transparent);
+}

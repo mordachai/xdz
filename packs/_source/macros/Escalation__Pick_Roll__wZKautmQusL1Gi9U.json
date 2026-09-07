@@ -1,0 +1,28 @@
+{
+  "name": "Escalation (Pick/Roll)",
+  "type": "script",
+  "_id": "wZKautmQusL1Gi9U",
+  "author": "P0vokdR1GDvHsok3",
+  "img": "systems/xdz/assets/ui/badge_1.webp",
+  "scope": "global",
+  "command": "xdz.macros.openEscalations();",
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "P0vokdR1GDvHsok3": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "xdz",
+    "systemVersion": "2.4.4",
+    "createdTime": 1788805019247,
+    "modifiedTime": 1788805423062,
+    "lastModifiedBy": "P0vokdR1GDvHsok3",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!macros!wZKautmQusL1Gi9U"
+}

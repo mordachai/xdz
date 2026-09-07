@@ -2,7 +2,7 @@ import XDZActor from './documents/actor.mjs';
 import XDZItem from './documents/item.mjs';
 import XDZCombat from './documents/combat.mjs';
 import { CommandoSheet, CharacterSheet, XenoSheet, NpcSheet, VehicleSheet, WeaponSheet, GearSheet } from './sheets/_module.mjs';
-import { TnTracker, RoundTimer, MapGenerator, CombatCarousel, CommandoHudApp, TokenDefaults, onUpdateWallDoorState } from './apps/_module.mjs';
+import { TnTracker, RoundTimer, MapGenerator, CombatCarousel, CommandoHudApp, TokenDefaults, MissionObjectives, Escalations, openEscalations, onUpdateWallDoorState } from './apps/_module.mjs';
 import { appendToOrder } from './helpers/combat-groups.mjs';
 import { autoKillXenos } from './helpers/auto-kill.mjs';
 import { getStateDoc } from './helpers/table-state.mjs';
@@ -16,8 +16,8 @@ import XdzDoorControl from './canvas/door-control.mjs';
 globalThis.xdz = {
   documents: { XDZActor, XDZItem },
   applications: { CommandoSheet, CharacterSheet, XenoSheet, NpcSheet, VehicleSheet, WeaponSheet, GearSheet },
-  apps: { TnTracker, RoundTimer, MapGenerator, CombatCarousel, CommandoHudApp, TokenDefaults, tnTracker: null, timers: new Map(), combatCarousel: null },
-  macros: { rollEscalation, rollLocation, rollMission, spawnXenos, spawnBreeder, spawnRogueCommandos, spawnWicked, spawnSwarm, areaLegends, rollAssets, lockDoors, xenoAttack, xenoAmbush, xenoPanic, hazardDeath, openTokenDefaults },
+  apps: { TnTracker, RoundTimer, MapGenerator, CombatCarousel, CommandoHudApp, TokenDefaults, MissionObjectives, Escalations, tnTracker: null, timers: new Map(), combatCarousel: null },
+  macros: { rollEscalation, openEscalations, rollLocation, rollMission, spawnXenos, spawnBreeder, spawnRogueCommandos, spawnWicked, spawnSwarm, areaLegends, rollAssets, lockDoors, xenoAttack, xenoAmbush, xenoPanic, hazardDeath, openTokenDefaults },
   models,
   config: XDZ,
   /** Shared table-state JournalEntry (TN, timers, current mission type) — see table-state.mjs. Resolved once in the 'ready' hook. */
@@ -275,6 +275,8 @@ Hooks.once('init', function () {
     'systems/xdz/templates/apps/item-picker.hbs',
     'systems/xdz/templates/apps/combat-carousel.hbs',
     'systems/xdz/templates/apps/commando-hud.hbs',
+    'systems/xdz/templates/apps/mission-objectives.hbs',
+    'systems/xdz/templates/apps/escalations.hbs',
     'systems/xdz/templates/journal/mission-objectives-page.hbs',
     'systems/xdz/templates/journal/escalation-page.hbs',
     'systems/xdz/templates/journal/assets-page.hbs',
@@ -437,24 +439,28 @@ Hooks.on('renderSceneDirectory', (app, html) => {
 });
 
 // Mission Objectives Generator entry point — same header-actions pattern as
-// the Map Generator button above, but on the Journal sidebar: one button per
-// mission type, each rolling and logging straight away (no picker dialog).
+// the Map Generator button above, on the Journal sidebar: one button opening
+// the MissionObjectives picker (type toggle + per-objective checkboxes, or
+// Pick Random for the old always-random draw).
 Hooks.on('renderJournalDirectory', (app, html) => {
   if (!game.user.isGM && game.settings.get('xdz', 'playWithGM')) return;
   const actions = html.querySelector('.header-actions');
   if (!actions || actions.querySelector('.xdz-mission-roll-btn')) return;
-  const buttons = [
-    { type: 'colony', icon: 'fa-solid fa-house-signal', labelKey: 'XDZ.MissionGenerator.ColonyObjectives' },
-    { type: 'ship', icon: 'fa-solid fa-rocket', labelKey: 'XDZ.MissionGenerator.ShipObjectives' },
-  ];
-  for (const { type, icon, labelKey } of buttons) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.classList.add('xdz-mission-roll-btn');
-    button.innerHTML = `<i class="${icon}" inert></i><span>${game.i18n.localize(labelKey)}</span>`;
-    button.addEventListener('click', () => rollMission(type));
-    actions.appendChild(button);
-  }
+
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.classList.add('xdz-mission-roll-btn');
+  button.innerHTML = `<i class="fa-solid fa-list-check" inert></i><span>${game.i18n.localize('XDZ.MissionGenerator.Title')}</span>`;
+  button.addEventListener('click', () => new MissionObjectives().render(true));
+  actions.appendChild(button);
+
+  // Escalations picker — same pattern, once-per-XENO-turn ESCALATION roll.
+  const escBtn = document.createElement('button');
+  escBtn.type = 'button';
+  escBtn.classList.add('xdz-escalation-roll-btn');
+  escBtn.innerHTML = `<i class="fa-solid fa-triangle-exclamation" inert></i><span>${game.i18n.localize('XDZ.EscalationGenerator.Title')}</span>`;
+  escBtn.addEventListener('click', () => openEscalations());
+  actions.appendChild(escBtn);
 });
 
 // Damage-row buttons ("Roll Damage" / "Spray and Pray") aren't part of any

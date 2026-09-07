@@ -13,7 +13,9 @@ const SPAWN_HANDLERS = {
 /**
  * Rolls 1D20 on XDZ.escalations (KB "mission ESCALATIONS", rolled once per
  * XENO turn) and posts a CRT-styled chat card. Exposed as `xdz.macros.
- * rollEscalation()` for a hotbar macro. Any LOCATION-roll placeholder in
+ * rollEscalation()` for a hotbar macro. Pass `{ escalationId }` (the
+ * Escalations picker's "Roll Selected") to force a specific entry — the die
+ * is skipped and the card carries no roll. Any LOCATION-roll placeholder in
  * the result resolves against the last mission type rolled by
  * MissionGenerator (`currentMissionType` flag on the shared table-state
  * JournalEntry, see table-state.mjs), defaulting to 'colony' if no mission
@@ -25,10 +27,16 @@ const SPAWN_HANDLERS = {
  * this does not pop the journal open every time — it's called once per
  * XENO turn and shouldn't interrupt play.
  */
-export async function rollEscalation() {
-  const roll = await new Roll('1d20').evaluate();
-  await show3d(roll);
-  const entry = CONFIG.XDZ.escalations.find((e) => e.num === roll.total);
+export async function rollEscalation({ escalationId = null } = {}) {
+  let roll = null;
+  let entry;
+  if (escalationId) {
+    entry = CONFIG.XDZ.escalations.find((e) => e.id === escalationId);
+  } else {
+    roll = await new Roll('1d20').evaluate();
+    await show3d(roll);
+    entry = CONFIG.XDZ.escalations.find((e) => e.num === roll.total);
+  }
   const type = xdz.state?.getFlag('xdz', 'currentMissionType') ?? 'colony';
   const resolved = resolveEntry(entry, type);
   const timestamp = new Date().toLocaleString();
@@ -41,7 +49,7 @@ export async function rollEscalation() {
   await createRolledMessage({
     speaker: ChatMessage.getSpeaker(),
     content: chatContent,
-    rolls: [roll],
+    rolls: roll ? [roll] : [],
   });
 
   const pageBody = await foundry.applications.handlebars.renderTemplate('systems/xdz/templates/journal/escalation-page.hbs', {

@@ -258,7 +258,18 @@
       "EvacDesc": "Reach",
       "MissionBriefing": "MISSION BRIEFING",
       "Mission": "MISSION",
-      "JournalName": "Mission Objectives"
+      "JournalName": "Mission Objectives",
+      "Title": "Mission Objectives",
+      "PickSelected": "Pick Selected",
+      "PickRandom": "Pick Random",
+      "Count": "Objectives Count:",
+      "Extended": "(extended)"
+    },
+
+    "EscalationGenerator": {
+      "Title": "Escalations",
+      "PickSelected": "Pick Selected",
+      "PickRandom": "Pick Random"
     },
 
     "Escalation": {

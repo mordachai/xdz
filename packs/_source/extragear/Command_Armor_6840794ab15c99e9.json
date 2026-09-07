@@ -6,7 +6,10 @@
   "system": {
     "quantity": 1,
     "isArmor": true,
-    "armor": { "max": 3, "value": 3 },
+    "armor": {
+      "max": 3,
+      "value": 3
+    },
     "description": "+3 Armor. Standard issue for command-type Commandos."
   },
   "effects": [],

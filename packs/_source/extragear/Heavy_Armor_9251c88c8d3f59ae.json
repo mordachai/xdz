@@ -6,7 +6,10 @@
   "system": {
     "quantity": 1,
     "isArmor": true,
-    "armor": { "max": 5, "value": 5 },
+    "armor": {
+      "max": 5,
+      "value": 5
+    },
     "description": "+5 Armor. Bulky plating built for heavy gunners."
   },
   "effects": [],
