@@ -14,6 +14,8 @@ https://github.com/mordachai/xdz/releases/latest/download/system.json
 
 ### Scenes & Maps
 
+<img width="950" alt="image" src="https://github.com/user-attachments/assets/0effc483-42f9-4b5c-8943-21cf2228a376" />
+
 - **Random Scene Generator** — builds a 16-location ship or colony map from modular art, black & white or color. Button in the Scenes sidebar.
 - **Click-to-Pan** — click a location name in a chat card or journal page to pan and ping it on the active scene. Off-map targets show a direction card instead.
 - **Generated doors** — auto-textured leaf and frame; the paired AmbientLight recolors for locked / closed / open.
@@ -22,6 +24,8 @@ https://github.com/mordachai/xdz/releases/latest/download/system.json
 
 ### Mission Flow
 
+<img width="950" alt="image" src="https://github.com/user-attachments/assets/27d40394-7356-4961-a36b-d035ef0bf31e" />
+
 - **Mission Objectives picker** — tick the objectives you want or roll 3 at random; Colony or Starship type. Writes a briefing page to the mission journal.
 - **Escalations picker** — pick one or roll 1D20. Posts a chat card, logs a journal page, and spawns actors when the result calls for it. Once per XENO turn.
 - **Deployed Assets** — 1D8 assets rolled off the ASSETS table at mission start, logged to the journal (GM-secret under Play with a GM).
@@ -29,6 +33,8 @@ https://github.com/mordachai/xdz/releases/latest/download/system.json
 - Every mission roll is recorded in one "Mission Objectives" journal entry.
 
 ### Combat
+
+<img width="950"  alt="image" src="https://github.com/user-attachments/assets/8a379a1f-117a-4f1e-9d0f-5d2fc23315f5" />
 
 - **Universal Target Number** — ICRPG-style shared TN, always-on HUD badge. GM-editable, or anyone in no-GM mode.
 - **Real-time Timers** — any number of named round / countdown HUD timers, shared across all clients.
@@ -39,6 +45,9 @@ https://github.com/mordachai/xdz/releases/latest/download/system.json
 
 ### Actors & Items
 
+<img width="950" alt="image" src="https://github.com/user-attachments/assets/85c87d98-a597-43ad-afa7-b7b589743422" />
+
+
 - **Actor types** — Commando (command-style sheet), Character (full RPG sheet), Xeno, NPC, Vehicle.
 - **Commando HUD** — compact read-only dashboard popup (identity, injury, training, resistance, weapons, gear) with left/right-click adjust. Opened from the normal sheet.
 - **Item types** — Weapon, Gear. Armor is gear-driven; soak resolves before injury.
@@ -47,9 +56,15 @@ https://github.com/mordachai/xdz/releases/latest/download/system.json
 
 ### Compendiums
 
+<img width="950" alt="image" src="https://github.com/user-attachments/assets/6a1800f4-bef8-4c91-966f-4068071c8ebe" />
+
+
 NPCs, Vehicles, Assets, Weapons, Extra Gear, Tables, Macros, and Journals (rules reference).
 
 ### Presentation
+
+<img width="950" alt="image" src="https://github.com/user-attachments/assets/1cb6c97b-ed86-43ec-a7fe-a8a97cd39e49" />
+
 
 - **4 themes** — Green, Blue, Amber, White. Applies to sheets, chat cards, journals, HUD, and the carousel.
 - **GM / No-GM mode** — GM mode whispers spawn rolls and hides spawned tokens from players; no-GM mode lets any player drive the shared table state.
