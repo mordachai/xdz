@@ -18,7 +18,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       # 1. Extract the version from system.json using jq
       - name: Get Version
@@ -30,7 +32,7 @@ jobs:
 
       # 2. Check if this tag already exists to prevent errors
       - name: Check if Tag Exists
-        uses: mukunku/tag-exists-action@v1.6.0
+        uses: mukunku/tag-exists-action@5c39604fe8aef7e65acb6fbcf96ec580f7680313 # v1.7.0
         id: check_tag
         with:
           tag: 'v${{ steps.get_version.outputs.version }}'
@@ -62,9 +64,9 @@ jobs:
       # ------------------------------------------------------------------
       - name: Setup Node
         if: steps.check_tag.outputs.exists == 'false'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '20'
+          node-version: 24
 
       - name: Install dependencies
         if: steps.check_tag.outputs.exists == 'false'
@@ -93,7 +95,7 @@ jobs:
       # 6. Create Release
       - name: Create Release
         if: steps.check_tag.outputs.exists == 'false'
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           tag_name: v${{ steps.get_version.outputs.version }}
           name: Release v${{ steps.get_version.outputs.version }}
@@ -105,3 +107,39 @@ jobs:
           generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # Publish this version on foundryvtt.com via the Package Release API.
+      # Needs the repo secret FOUNDRY_PACKAGE_TOKEN (package edit page on
+      # foundryvtt.com); skipped with a warning while it is not set.
+      - name: Publish to Foundry VTT
+        if: steps.check_tag.outputs.exists == 'false'
+        env:
+          FOUNDRY_PACKAGE_TOKEN: ${{ secrets.FOUNDRY_PACKAGE_TOKEN }}
+          VERSION: ${{ steps.get_version.outputs.version }}
+          MANIFEST_FILE: system.json
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          if [ -z "$FOUNDRY_PACKAGE_TOKEN" ]; then
+            echo "::warning::FOUNDRY_PACKAGE_TOKEN secret is not set - skipped publishing to foundryvtt.com"
+            exit 0
+          fi
+
+          PAYLOAD=$(jq -n \
+            --arg id "$(jq -r .id "$MANIFEST_FILE")" \
+            --arg version "$VERSION" \
+            --arg manifest "$REPO_URL/releases/download/v$VERSION/$MANIFEST_FILE" \
+            --arg notes "$REPO_URL/releases/tag/v$VERSION" \
+            --argjson compat "$(jq -c '.compatibility // {} | with_entries(select(.key | IN("minimum", "verified", "maximum")) | .value |= tostring)' "$MANIFEST_FILE")" \
+            '{id: $id, "dry-run": false, release: {version: $version, manifest: $manifest, notes: $notes, compatibility: $compat}}')
+          echo "$PAYLOAD"
+
+          RESPONSE=$(curl -sS -X POST "https://foundryvtt.com/_api/packages/release_version/" \
+            -H "Content-Type: application/json" \
+            -H "Authorization: $FOUNDRY_PACKAGE_TOKEN" \
+            -d "$PAYLOAD")
+          echo "$RESPONSE"
+
+          if [ "$(echo "$RESPONSE" | jq -r '.status // empty')" != "success" ]; then
+            echo "::error::Foundry package release failed"
+            exit 1
+          fi
